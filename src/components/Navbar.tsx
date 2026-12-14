@@ -48,7 +48,7 @@ export default function Navbar() {
             </span>
           </Link>
           <div className="hidden lg:flex items-center gap-8 text-[11px] font-sans uppercase tracking-[0.18em] text-[#3D3D3D]/70">
-            <a href="/#sarees" className="hover:text-[#C5A059] transition-colors">Sarees</a>
+            <Link to="/#sarees" className="hover:text-[#C5A059] transition-colors">Sarees</Link>
             <Link to="/about" className="hover:text-[#C5A059] transition-colors">The Story</Link>
             <Link to="/blog" className="hover:text-[#C5A059] transition-colors">Blogs</Link>
             <Link to="/contact#faqs" className="hover:text-[#C5A059] transition-colors">FAQs</Link>
@@ -77,9 +77,9 @@ export default function Navbar() {
             <button onClick={() => setIsOpen(false)} className="p-2 text-[#3D3D3D] hover:text-[#C5A059]"><X className="w-5 h-5" /></button>
           </div>
           <div className="flex flex-col px-6 py-8 gap-1 overflow-y-auto h-[calc(100%-4.5rem)]">
-            <a href="/#sarees" onClick={() => setIsOpen(false)} className="py-3 text-[12px] uppercase tracking-[0.18em] text-[#3D3D3D] hover:text-[#C5A059] transition-colors">
+            <Link to="/#sarees" onClick={() => setIsOpen(false)} className="py-3 text-[12px] uppercase tracking-[0.18em] text-[#3D3D3D] hover:text-[#C5A059] transition-colors">
               Sarees
-            </a>
+            </Link>
             <div className="w-full h-px bg-gray-100 my-2" />
             <Link to="/about" className="py-3 text-[12px] uppercase tracking-[0.18em] text-[#3D3D3D] hover:text-[#C5A059]">The Story</Link>
             <Link to="/blog" className="py-3 text-[12px] uppercase tracking-[0.18em] text-[#3D3D3D] hover:text-[#C5A059]">Blogs</Link>

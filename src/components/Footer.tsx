@@ -4,7 +4,7 @@ import { useStore } from '../store';
 import { getWhatsAppLink } from '../lib/siteConfig';
 import { Instagram, MessageCircle, Mail, Phone, MapPin, Twitter, Facebook, ShieldCheck, Lock, Globe } from 'lucide-react';
 
-const categories = ['Saree', 'Silk Saree', 'Bridal Saree', 'Designer Saree', 'Heavy Saree', 'Party Wear Saree'] as const;
+const categories = ['Saree'] as const;
 
 export default function Footer() {
   const { siteSettings } = useStore();

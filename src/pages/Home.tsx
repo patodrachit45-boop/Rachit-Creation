@@ -1,14 +1,13 @@
 import { Link } from 'react-router';
 import { useStore } from '../store';
-import { DEFAULT_TESTIMONIALS, formatPrice, CATEGORIES, getWhatsAppLink, getWhatsAppOrderLink } from '../lib/siteConfig';
-import { Star, MessageCircle, ArrowRight, Sparkles, ShoppingBag } from 'lucide-react';
+import { DEFAULT_TESTIMONIALS, formatPrice, getWhatsAppLink, getWhatsAppOrderLink } from '../lib/siteConfig';
+import { Star, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useMemo, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { injectJSONLD, removeJSONLD, getLocalBusinessSchema, getBreadcrumbSchema } from '../lib/seoService';
 
 export default function Home() {
   const { products, siteSettings, isSettingsLoading } = useStore();
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   useEffect(() => {
     if (siteSettings) {
@@ -26,24 +25,6 @@ export default function Home() {
       removeJSONLD('home-breadcrumb-schema');
     };
   }, [siteSettings]);
-
-  // Filter products by selected category
-  const filteredSarees = useMemo(() => {
-    if (selectedCategory === 'All') return products;
-    return products.filter((p) => p.category.toLowerCase() === selectedCategory.toLowerCase());
-  }, [products, selectedCategory]);
-
-  // Active category list that actually exists in products or default categories
-  const filterTabs = useMemo(() => {
-    const presentCats = Array.from(new Set(products.map((p) => p.category))).filter(Boolean);
-    const tabs = ['All'];
-    if (presentCats.length > 0) {
-      tabs.push(...presentCats);
-    } else {
-      tabs.push('Saree', 'Silk Saree', 'Bridal Saree', 'Designer Saree');
-    }
-    return tabs;
-  }, [products]);
 
   return (
     <div className="min-h-screen bg-[#FCEEE9]/30">
@@ -70,7 +51,7 @@ export default function Home() {
             Discover Luxury Sarees
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.35 }} className="text-white/80 mt-4 max-w-lg text-sm sm:text-base font-sans">
-            Exquisite handcrafted bridal & designer sarees woven for your timeless moments
+            Exquisite handcrafted sarees woven for your timeless moments
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.55 }} className="flex flex-wrap items-center justify-center gap-4 mt-8">
             <a href="#sarees" className="inline-flex items-center gap-2 bg-[#C5A059] hover:bg-[#b08d47] text-white font-sans text-sm tracking-wider uppercase px-8 py-3.5 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl cursor-pointer">
@@ -84,34 +65,15 @@ export default function Home() {
 
       {/* Saree Section */}
       <section id="sarees" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 scroll-mt-20">
-        <div className="text-center mb-10">
+        <div className="text-center mb-12">
           <p className="text-[#C5A059] tracking-[0.3em] uppercase text-xs font-sans mb-2 flex items-center justify-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" /> Artisan Handcrafted <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
           </p>
           <h2 className="font-serif text-3xl md:text-5xl text-[#3D3D3D]">Saree Collection</h2>
           <p className="text-[#3D3D3D]/60 text-sm font-sans mt-3 max-w-xl mx-auto">
-            From heritage Banarasi silks to bespoke bridal weaves, immerse yourself in our signature handloom creations.
+            Immerse yourself in our signature handloom saree creations crafted for timeless elegance.
           </p>
         </div>
-
-        {/* Category Filter Pills (shown when products exist) */}
-        {products.length > 0 && filterTabs.length > 1 && (
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
-            {filterTabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setSelectedCategory(tab)}
-                className={`px-4 sm:px-6 py-2 rounded-full text-xs font-sans uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                  selectedCategory === tab
-                    ? 'bg-[#C5A059] text-white shadow-md'
-                    : 'bg-white text-[#3D3D3D]/70 hover:text-[#C5A059] hover:bg-white/80 border border-[#C5A059]/20'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-        )}
 
         {/* Products Display: strictly displays only uploaded products; if 0 products, shows zero product cards */}
         {products.length === 0 ? (
@@ -139,19 +101,9 @@ export default function Home() {
               <MessageCircle className="w-4 h-4" /> Inquire on WhatsApp
             </a>
           </motion.div>
-        ) : filteredSarees.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-gray-500 text-sm font-sans">No sarees found in this category.</p>
-            <button
-              onClick={() => setSelectedCategory('All')}
-              className="mt-3 text-xs uppercase tracking-wider text-[#C5A059] font-semibold underline hover:text-[#b08d47] cursor-pointer"
-            >
-              View all sarees
-            </button>
-          </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {filteredSarees.map((product, i) => (
+            {products.map((product, i) => (
               <motion.div
                 key={product.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -179,7 +131,7 @@ export default function Home() {
                       {formatPrice(product.price)}
                     </div>
                     <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm text-white font-sans text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-md">
-                      {product.category}
+                      {product.category || 'Saree'}
                     </div>
                   </Link>
 

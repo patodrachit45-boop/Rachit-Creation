@@ -1,6 +1,6 @@
 /**
  * Global state management with Zustand.
- * Products: Supabase-backed (with fallback to static data)
+ * Products: Supabase-backed (with fallback to localStorage)
  * Wishlist: localStorage (user-specific, stores only IDs)
  * Site Settings: Supabase-backed (with defaults)
  * Auth: Supabase Auth
@@ -8,7 +8,6 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { initialProducts } from './initialProducts';
 import {
   fetchProductsFromSupabase,
   addProductToSupabase,
@@ -17,11 +16,11 @@ import {
   fetchSiteSettingsFromSupabase,
   updateSiteSettingsInSupabase,
   uploadImageToSupabase,
+  compressImageToDataUrl,
   signInAdmin,
   signOutAdmin,
   onAuthChanged,
   isSupabaseConfigured,
-  seedProductsInSupabase,
   ensureSiteSettingsRowExists,
   fetchBlogsFromSupabase,
   addBlogPostToSupabase,
@@ -95,9 +94,9 @@ interface StoreState {
   fetchFaqs: () => Promise<void>;
   fetchReels: () => Promise<void>;
   fetchSiteSettings: () => Promise<void>;
-  addProduct: (product: Omit<Product, 'id'>, imageFile?: File) => Promise<boolean>;
-  updateProduct: (id: string, fields: Partial<Product>, imageFile?: File) => Promise<boolean>;
-  deleteProduct: (id: string) => Promise<boolean>;
+  addProduct: (product: Omit<Product, 'id'>, imageFile?: File) => Promise<{ success: boolean; error?: string }>;
+  updateProduct: (id: string, fields: Partial<Product>, imageFile?: File) => Promise<{ success: boolean; error?: string }>;
+  deleteProduct: (id: string) => Promise<{ success: boolean; error?: string }>;
   addBlogPost: (post: Omit<BlogPost, 'id' | 'createdAt'> & { createdAt?: number }, imageFile?: File) => Promise<{ success: boolean; error?: string }>;
   updateBlogPost: (id: string, fields: Partial<BlogPost>, imageFile?: File) => Promise<{ success: boolean; error?: string }>;
   deleteBlogPost: (id: string) => Promise<{ success: boolean; error?: string }>;
@@ -144,7 +143,7 @@ export const useWishlistStore = create<WishlistStore>()(
 
 // ── Main store ────────────────────────────────────────────────────────
 
-export const useStore = create<StoreState>()((set, get) => ({
+export const useStore = create<StoreState>()((set) => ({
   products: [],
   blogs: [],
   teamMembers: [],
@@ -188,6 +187,21 @@ export const useStore = create<StoreState>()((set, get) => ({
         const settings = await fetchSiteSettingsFromSupabase();
         if (settings) { set({ siteSettings: { ...DEFAULT_SITE_SETTINGS, ...settings }, isSettingsLoading: false }); return; }
       }
+      if (typeof window !== 'undefined') {
+        const localMaint = localStorage.getItem('rachit_maintenance_fallback');
+        const localMsg = localStorage.getItem('rachit_maintenance_message_fallback');
+        if (localMaint !== null || localMsg !== null) {
+          set((s) => ({
+            siteSettings: {
+              ...s.siteSettings,
+              ...(localMaint !== null ? { isUnderMaintenance: localMaint === 'true' } : {}),
+              ...(localMsg !== null ? { maintenanceMessage: localMsg } : {}),
+            },
+            isSettingsLoading: false,
+          }));
+          return;
+        }
+      }
       set({ isSettingsLoading: false });
     } catch (error) {
       console.error('Failed to fetch site settings:', error);
@@ -199,19 +213,32 @@ export const useStore = create<StoreState>()((set, get) => ({
     try {
       if (isSupabaseConfigured) {
         const newProduct = await addProductToSupabase(productInfo as any, imageFile);
-        if (newProduct) {
-          set((s) => ({ products: [newProduct, ...s.products], isDatabaseEmpty: false }));
-          return true;
-        }
-        return false;
+        set((s) => ({ products: [newProduct, ...s.products], isDatabaseEmpty: false }));
+        return { success: true };
       }
+
       const id = Math.random().toString(36).substring(2, 9);
-      let imageUrl = productInfo.imageUrl;
-      if (imageFile) imageUrl = URL.createObjectURL(imageFile);
-      const p: Product = { ...productInfo, id, imageUrl, createdAt: Date.now() };
-      set((s) => ({ products: [p, ...s.products] }));
-      return true;
-    } catch (error) { console.error('Failed to add product:', error); return false; }
+      let imageUrl = productInfo.imageUrl || '';
+      if (imageFile) {
+        imageUrl = await compressImageToDataUrl(imageFile);
+      }
+      const p: Product = {
+        ...productInfo,
+        category: productInfo.category || 'Saree',
+        id,
+        imageUrl,
+        createdAt: Date.now(),
+      };
+      set((s) => {
+        const updated = [p, ...s.products];
+        try { localStorage.setItem('rachit_products_fallback', JSON.stringify(updated)); } catch {}
+        return { products: updated, isDatabaseEmpty: false };
+      });
+      return { success: true };
+    } catch (error: any) {
+      console.error('Failed to add product:', error);
+      return { success: false, error: error?.message || 'Failed to add product' };
+    }
   },
 
   updateProduct: async (id, fields, imageFile) => {
@@ -219,33 +246,56 @@ export const useStore = create<StoreState>()((set, get) => ({
       if (isSupabaseConfigured) {
         let imageUrl = fields.imageUrl;
         if (imageFile) {
-          imageUrl = await uploadImageToSupabase(imageFile);
+          try {
+            imageUrl = await uploadImageToSupabase(imageFile);
+          } catch {
+            imageUrl = await compressImageToDataUrl(imageFile);
+          }
         }
         const success = await updateProductInSupabase(id, { ...fields, imageUrl }, undefined);
         if (success) {
           set((s) => ({
             products: s.products.map((p) => p.id === id ? { ...p, ...fields, ...(imageUrl ? { imageUrl } : {}) } : p)
           }));
-          return true;
+          return { success: true };
         }
-        return false;
+        return { success: false, error: 'Database update failed' };
       }
+
       let uf = { ...fields };
-      if (imageFile) uf.imageUrl = URL.createObjectURL(imageFile);
-      set((s) => ({ products: s.products.map((p) => p.id === id ? { ...p, ...uf } : p) }));
-      return true;
-    } catch (error) { console.error('Failed to update product:', error); return false; }
+      if (imageFile) {
+        uf.imageUrl = await compressImageToDataUrl(imageFile);
+      }
+      set((s) => {
+        const updated = s.products.map((p) => p.id === id ? { ...p, ...uf } : p);
+        try { localStorage.setItem('rachit_products_fallback', JSON.stringify(updated)); } catch {}
+        return { products: updated };
+      });
+      return { success: true };
+    } catch (error: any) {
+      console.error('Failed to update product:', error);
+      return { success: false, error: error?.message || 'Failed to update product' };
+    }
   },
 
   deleteProduct: async (id) => {
     try {
       if (isSupabaseConfigured) {
         const success = await deleteProductFromSupabase(id);
-        if (!success) return false;
+        if (!success) return { success: false, error: 'Failed to delete from database' };
       }
-      set((s) => ({ products: s.products.filter((p) => p.id !== id) }));
-      return true;
-    } catch (error) { console.error('Failed to delete product:', error); return false; }
+      set((s) => {
+        const updated = s.products.filter((p) => p.id !== id);
+        if (!isSupabaseConfigured) {
+          try { localStorage.setItem('rachit_products_fallback', JSON.stringify(updated)); } catch {}
+        }
+        return { products: updated, isDatabaseEmpty: updated.length === 0 };
+      });
+      return { success: true };
+    } catch (error: any) {
+      console.error('Failed to delete product:', error);
+      return { success: false, error: error?.message || 'Failed to delete product' };
+    }
   },
 
   updateSiteSettings: async (settings, heroImageFile, logoImageFile, aboutImageFile) => {
@@ -253,15 +303,15 @@ export const useStore = create<StoreState>()((set, get) => ({
       let us = { ...settings };
       if (heroImageFile) {
         if (isSupabaseConfigured) us.heroImage = await uploadImageToSupabase(heroImageFile);
-        else us.heroImage = URL.createObjectURL(heroImageFile);
+        else us.heroImage = await compressImageToDataUrl(heroImageFile, 1400, 0.85);
       }
       if (logoImageFile) {
         if (isSupabaseConfigured) us.logoImage = await uploadImageToSupabase(logoImageFile);
-        else us.logoImage = URL.createObjectURL(logoImageFile);
+        else us.logoImage = await compressImageToDataUrl(logoImageFile, 512, 0.85);
       }
       if (aboutImageFile) {
         if (isSupabaseConfigured) us.aboutHeroImage = await uploadImageToSupabase(aboutImageFile);
-        else us.aboutHeroImage = URL.createObjectURL(aboutImageFile);
+        else us.aboutHeroImage = await compressImageToDataUrl(aboutImageFile, 1200, 0.85);
       }
       if (isSupabaseConfigured) {
         await updateSiteSettingsInSupabase(us);

@@ -383,10 +383,10 @@ function SyncDatabaseButton({ showToast }: { showToast: (msg: string, type: 'suc
 function OverviewTab({ products, isLoading, showToast }: { products: Product[]; isLoading: boolean; showToast: (msg: string, type: 'success' | 'error') => void }) {
   const stats = [
     { label: 'Total Sarees', count: products.length, icon: Package, bg: 'bg-violet-500/10' },
-    { label: 'Silk Saree', count: products.filter((p) => p.category.toLowerCase().includes('silk')).length, icon: Sparkles, bg: 'bg-rose-500/10' },
-    { label: 'Bridal Saree', count: products.filter((p) => p.category.toLowerCase().includes('bridal')).length, icon: Crown, bg: 'bg-amber-500/10' },
-    { label: 'Designer Saree', count: products.filter((p) => p.category.toLowerCase().includes('designer')).length, icon: Gem, bg: 'bg-pink-500/10' },
-    { label: 'Heavy Saree', count: products.filter((p) => p.category.toLowerCase().includes('heavy')).length, icon: Heart, bg: 'bg-emerald-500/10' },
+    { label: 'Available Sarees', count: products.filter((p) => !p.isSoldOut).length, icon: Sparkles, bg: 'bg-emerald-500/10' },
+    { label: 'Sold Out', count: products.filter((p) => p.isSoldOut).length, icon: Crown, bg: 'bg-rose-500/10' },
+
+
   ];
   return (
     <div>
@@ -397,7 +397,7 @@ function OverviewTab({ products, isLoading, showToast }: { products: Product[]; 
         </div>
         <SyncDatabaseButton showToast={showToast} />
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {stats.map((stat) => { const Icon = stat.icon; return (
           <div key={stat.label} className="bg-gray-900 border border-gray-800 rounded-2xl p-5 hover:border-gray-700 transition-all">
             <div className={`${stat.bg} p-2.5 rounded-xl w-fit mb-4`}><Icon size={20} className="text-gray-300" /></div>
@@ -422,9 +422,9 @@ function OverviewTab({ products, isLoading, showToast }: { products: Product[]; 
 // ── PRODUCTS ──────────────────────────────────────────────────────────
 function ProductsTab({ products, isLoading, onAdd, onUpdate, onDelete, showToast }: {
   products: Product[]; isLoading: boolean;
-  onAdd: (p: Omit<Product, 'id'>, f?: File) => Promise<boolean>;
-  onUpdate: (id: string, f: Partial<Product>, img?: File) => Promise<boolean>;
-  onDelete: (id: string) => Promise<boolean>;
+  onAdd: (p: Omit<Product, 'id'>, f?: File) => Promise<{ success: boolean; error?: string }>;
+  onUpdate: (id: string, f: Partial<Product>, img?: File) => Promise<{ success: boolean; error?: string }>;
+  onDelete: (id: string) => Promise<{ success: boolean; error?: string }>;
   showToast: (m: string, t: 'success' | 'error') => void;
 }) {
   const [categoryFilter, setCategoryFilter] = useState<'All' | ProductCategory>('All');
@@ -435,7 +435,7 @@ function ProductsTab({ products, isLoading, onAdd, onUpdate, onDelete, showToast
   const [deleteLoading, setDeleteLoading] = useState(false);
 
   const filtered = products.filter((p) => {
-    const matchCat = categoryFilter === 'All' || p.category === categoryFilter;
+    const matchCat = categoryFilter === 'All' || p.category.toLowerCase() === categoryFilter.toLowerCase();
     const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchCat && matchSearch;
   });
@@ -443,9 +443,9 @@ function ProductsTab({ products, isLoading, onAdd, onUpdate, onDelete, showToast
   const handleDelete = async () => {
     if (!deleteTarget) return;
     setDeleteLoading(true);
-    const success = await onDelete(deleteTarget.id);
+    const res = await onDelete(deleteTarget.id);
     setDeleteLoading(false);
-    showToast(success ? `"${deleteTarget.name}" deleted` : 'Failed to delete', success ? 'success' : 'error');
+    showToast(res.success ? `"${deleteTarget.name}" deleted` : (res.error || 'Failed to delete'), res.success ? 'success' : 'error');
     setDeleteTarget(null);
   };
 
@@ -511,8 +511,8 @@ function ProductsTab({ products, isLoading, onAdd, onUpdate, onDelete, showToast
 // ── PRODUCT MODAL ─────────────────────────────────────────────────────
 function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
   product: Product | null; onClose: () => void;
-  onAdd: (p: Omit<Product, 'id'>, f?: File) => Promise<boolean>;
-  onUpdate: (id: string, f: Partial<Product>, img?: File) => Promise<boolean>;
+  onAdd: (p: Omit<Product, 'id'>, f?: File) => Promise<{ success: boolean; error?: string }>;
+  onUpdate: (id: string, f: Partial<Product>, img?: File) => Promise<{ success: boolean; error?: string }>;
   showToast: (m: string, t: 'success' | 'error') => void;
 }) {
   const isEditing = !!product;
@@ -541,11 +541,11 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault(); setLoading(true);
     try {
-      const success = isEditing && product
+      if (!isEditing && !imageFile && !imagePreview) { showToast('Please upload a product image', 'error'); return; } const res = isEditing && product
         ? await onUpdate(product.id, { name, category, price, description, highlights, isSoldOut, imageUrl: product.imageUrl, craftingTime, origin, customization, embroidery, shipping, imageAlt }, imageFile || undefined)
         : await onAdd({ name, category, price, description, highlights, isSoldOut, imageUrl: imagePreview, craftingTime, origin, customization, embroidery, shipping, imageAlt }, imageFile || undefined);
-      showToast(success ? `"${name}" ${isEditing ? 'updated' : 'added'}` : `Failed to ${isEditing ? 'update' : 'add'}`, success ? 'success' : 'error');
-      if (success) onClose();
+      showToast(res.success ? `"${name}" ${isEditing ? 'updated' : 'added'}` : (res.error ? `Failed: ${res.error}` : `Failed to ${isEditing ? 'update' : 'add'}`), res.success ? 'success' : 'error');
+      if (res.success) onClose();
     } catch { showToast('An error occurred', 'error'); }
     finally { setLoading(false); }
   };
@@ -569,9 +569,9 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
           </div>
           <div>
             <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Image Alt Text (for SEO)</label>
-            <input type="text" value={imageAlt} onChange={(e) => setImageAlt(e.target.value)} className={inputClass} placeholder="e.g., Royal maroon pure silk saree with heavy Zari handwork" />
+            <input type="text" value={imageAlt} onChange={(e) => setImageAlt(e.target.value)} className={inputClass} placeholder="e.g., Handcrafted maroon saree with delicate Zari border" />
           </div>
-          <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Product Name</label><input required type="text" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="e.g., Pure Kanjivaram Silk Saree" /></div>
+          <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Product Name</label><input required type="text" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="e.g., Classic Handwoven Saree" /></div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Category</label><div className="relative"><select value={category} onChange={(e) => setCategory(e.target.value as ProductCategory)} className={`${inputClass} appearance-none`}>{CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</select><ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" /></div></div>
             <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Price (₹)</label><input required type="number" min={0} value={price || ''} onChange={(e) => setPrice(Number(e.target.value))} className={inputClass} placeholder="15000" /></div>

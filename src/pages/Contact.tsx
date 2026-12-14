@@ -7,7 +7,7 @@ import { injectJSONLD, removeJSONLD, getFAQSchema, getBreadcrumbSchema } from '.
 import { useLocation, Link } from 'react-router';
 import { PageSkeleton } from '../components/LoadingSkeleton';
 
-const PRODUCT_INTERESTS = ['Saree', 'Silk Saree', 'Bridal Saree', 'Designer Saree', 'Heavy Saree', 'Party Wear Saree', 'Custom Design', 'Other'];
+const PRODUCT_INTERESTS = ['Saree', 'Custom Design', 'Other'];
 
 export default function Contact() {
   const { siteSettings, faqs, fetchFaqs } = useStore();

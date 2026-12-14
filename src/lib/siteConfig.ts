@@ -6,13 +6,13 @@
 // ── Categories ────────────────────────────────────────────────────────
 
 export const CATEGORIES = [
-  'Saree',
-  'Silk Saree',
-  'Bridal Saree',
-  'Designer Saree',
-  'Heavy Saree',
-  'Party Wear Saree',
-] as const;
+
+
+
+
+
+
+  'Saree'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 // ── Site Settings ─────────────────────────────────────────────────────

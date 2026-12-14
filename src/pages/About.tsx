@@ -125,8 +125,8 @@ export default function About() {
           <p className="text-[#3D3D3D]/55 text-sm font-sans max-w-md mx-auto mb-8">Begin your journey by exploring our handwoven saree categories.</p>
         </motion.div>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {['Saree', 'Silk Saree', 'Bridal Saree', 'Designer Saree'].map((cat, idx) => (
+        <div className="flex justify-center">
+          {['Saree'].map((cat, idx) => (
             <motion.div
               key={cat}
               initial={{ opacity: 0, scale: 0.95 }}

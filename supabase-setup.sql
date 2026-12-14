@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS products (
   name TEXT NOT NULL,
   description TEXT DEFAULT '',
   price INTEGER NOT NULL DEFAULT 0,
-  category TEXT NOT NULL CHECK (category IN ('Bridal', 'Designer', 'Girlish', 'Heavy')),
+  category TEXT NOT NULL DEFAULT 'Saree',
   image_url TEXT DEFAULT '',
   images TEXT[] DEFAULT '{}',
   highlights TEXT DEFAULT '',

@@ -14,16 +14,13 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'name-asc', label: 'Name: A → Z' },
 ];
 
-const VALID_CATEGORIES = [
-  'saree', 'sarees', 'silk saree', 'bridal saree', 'designer saree', 'heavy saree', 'party wear saree',
-  'bridal', 'designer', 'girlish', 'heavy', 'all'
-];
+const VALID_CATEGORIES = ['saree', 'sarees', 'all'];
 
 export default function Category() {
   const { type } = useParams<{ type: string }>();
   const { products, isLoading } = useStore();
   const [sortBy, setSortBy] = useState<SortKey>('newest');
-  const categoryName = type || 'All';
+  const categoryName = type || 'Saree';
   const isValidCategory = VALID_CATEGORIES.includes(categoryName.toLowerCase());
 
   useEffect(() => {
@@ -49,7 +46,9 @@ export default function Category() {
   }, [categoryName, isValidCategory]);
 
   const filtered = useMemo(() => {
-    const base = products.filter((p) => p.category.toLowerCase() === categoryName.toLowerCase());
+    const base = ['saree', 'sarees', 'all'].includes(categoryName.toLowerCase())
+      ? products
+      : products.filter((p) => p.category.toLowerCase() === categoryName.toLowerCase());
     const sorted = [...base];
     switch (sortBy) {
       case 'price-asc': sorted.sort((a, b) => a.price - b.price); break;
