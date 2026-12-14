@@ -517,7 +517,6 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
 }) {
   const isEditing = !!product;
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const siteSettings = useStore((s) => s.siteSettings);
   const [name, setName] = useState(product?.name || '');
   const [category, setCategory] = useState<ProductCategory>(product?.category || 'Saree');
   const [price, setPrice] = useState<number>(product?.price || 0);
@@ -525,11 +524,6 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
   const [highlights, setHighlights] = useState(product?.highlights || '');
   const [isSoldOut, setIsSoldOut] = useState(product?.isSoldOut || false);
   const [imageAlt, setImageAlt] = useState(product?.imageAlt || '');
-  const [craftingTime, setCraftingTime] = useState(product?.craftingTime || siteSettings?.defaultCraftingTime || '4 - 8 Weeks');
-  const [origin, setOrigin] = useState(product?.origin || siteSettings?.defaultOrigin || 'Surat, Gujarat, India');
-  const [customization, setCustomization] = useState(product?.customization || siteSettings?.defaultCustomization || 'Available on Request');
-  const [embroidery, setEmbroidery] = useState(product?.embroidery || siteSettings?.defaultEmbroidery || 'Zari, Zardozi, Resham & Stones');
-  const [shipping, setShipping] = useState(product?.shipping || siteSettings?.defaultShipping || 'Worldwide Express Delivery');
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState(product?.imageUrl || '');
   const [loading, setLoading] = useState(false);
@@ -542,8 +536,8 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
     e.preventDefault(); setLoading(true);
     try {
       if (!isEditing && !imageFile && !imagePreview) { showToast('Please upload a product image', 'error'); return; } const res = isEditing && product
-        ? await onUpdate(product.id, { name, category, price, description, highlights, isSoldOut, imageUrl: product.imageUrl, craftingTime, origin, customization, embroidery, shipping, imageAlt }, imageFile || undefined)
-        : await onAdd({ name, category, price, description, highlights, isSoldOut, imageUrl: imagePreview, craftingTime, origin, customization, embroidery, shipping, imageAlt }, imageFile || undefined);
+        ? await onUpdate(product.id, { name, category, price, description, highlights, isSoldOut, imageUrl: product.imageUrl, imageAlt }, imageFile || undefined)
+        : await onAdd({ name, category, price, description, highlights, isSoldOut, imageUrl: imagePreview, imageAlt }, imageFile || undefined);
       showToast(res.success ? `"${name}" ${isEditing ? 'updated' : 'added'}` : (res.error ? `Failed: ${res.error}` : `Failed to ${isEditing ? 'update' : 'add'}`), res.success ? 'success' : 'error');
       if (res.success) onClose();
     } catch { showToast('An error occurred', 'error'); }
@@ -590,31 +584,6 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
           </div>
           <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Description</label><textarea required rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className={`${inputClass} resize-none`} placeholder="Describe the product..." /></div>
           
-          <div className="border-t border-gray-800 pt-5 space-y-4">
-            <h3 className="text-xs uppercase tracking-widest text-[#C5A059] font-semibold">{siteSettings?.quickFactsTitle || 'Atelier Quick Facts'} (SEO / GEO)</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs text-gray-400 mb-1.5 font-medium">{siteSettings?.labelCraftingTime || 'Crafting Time'}</label>
-                <input type="text" value={craftingTime} onChange={(e) => setCraftingTime(e.target.value)} className={inputClass} placeholder="e.g., 4 - 8 Weeks" />
-              </div>
-              <div>
-                <label className="block text-xs text-gray-400 mb-1.5 font-medium">{siteSettings?.labelOrigin || 'Origin'}</label>
-                <input type="text" value={origin} onChange={(e) => setOrigin(e.target.value)} className={inputClass} placeholder="e.g., Surat, Gujarat, India" />
-              </div>
-              <div>
-                <label className="block text-xs text-gray-400 mb-1.5 font-medium">{siteSettings?.labelCustomization || 'Customization'}</label>
-                <input type="text" value={customization} onChange={(e) => setCustomization(e.target.value)} className={inputClass} placeholder="e.g., Available on Request" />
-              </div>
-              <div>
-                <label className="block text-xs text-gray-400 mb-1.5 font-medium">{siteSettings?.labelEmbroidery || 'Embroidery Handwork'}</label>
-                <input type="text" value={embroidery} onChange={(e) => setEmbroidery(e.target.value)} className={inputClass} placeholder="e.g., Zari, Zardozi, Resham & Stones" />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="block text-xs text-gray-400 mb-1.5 font-medium">{siteSettings?.labelShipping || 'Shipping'}</label>
-                <input type="text" value={shipping} onChange={(e) => setShipping(e.target.value)} className={inputClass} placeholder="e.g., Worldwide Express Delivery" />
-              </div>
-            </div>
-          </div>
 
           <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Highlights <span className="normal-case tracking-normal text-gray-600">(optional)</span></label><textarea rows={3} value={highlights} onChange={(e) => setHighlights(e.target.value)} className={`${inputClass} resize-none`} placeholder="Enter highlights separated by newlines..." /></div>
           <div className="flex gap-3 pt-3">
@@ -651,17 +620,6 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
   const [instagramUrl, setInstagramUrl] = useState(siteSettings.instagramUrl);
   const [aboutText, setAboutText] = useState(siteSettings.aboutText);
   const [termsOfServiceText, setTermsOfServiceText] = useState(siteSettings.termsOfServiceText || '');
-  const [defaultCraftingTime, setDefaultCraftingTime] = useState(siteSettings.defaultCraftingTime || '4 - 8 Weeks');
-  const [defaultOrigin, setDefaultOrigin] = useState(siteSettings.defaultOrigin || 'Surat, Gujarat, India');
-  const [defaultCustomization, setDefaultCustomization] = useState(siteSettings.defaultCustomization || 'Available on Request');
-  const [defaultEmbroidery, setDefaultEmbroidery] = useState(siteSettings.defaultEmbroidery || 'Zari, Zardozi, Resham & Stones');
-  const [defaultShipping, setDefaultShipping] = useState(siteSettings.defaultShipping || 'Worldwide Express Delivery');
-  const [quickFactsTitle, setQuickFactsTitle] = useState(siteSettings.quickFactsTitle || 'Atelier Quick Facts');
-  const [labelCraftingTime, setLabelCraftingTime] = useState(siteSettings.labelCraftingTime || 'Crafting Time');
-  const [labelOrigin, setLabelOrigin] = useState(siteSettings.labelOrigin || 'Origin');
-  const [labelCustomization, setLabelCustomization] = useState(siteSettings.labelCustomization || 'Customization');
-  const [labelEmbroidery, setLabelEmbroidery] = useState(siteSettings.labelEmbroidery || 'Embroidery Handwork');
-  const [labelShipping, setLabelShipping] = useState(siteSettings.labelShipping || 'Shipping');
   const [backlinksText, setBacklinksText] = useState(siteSettings.backlinksText || '');
   const [facebookUrl, setFacebookUrl] = useState(siteSettings.facebookUrl || '');
 
@@ -696,17 +654,6 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
     setAboutText(siteSettings.aboutText); setTermsOfServiceText(siteSettings.termsOfServiceText || ''); setHeroImagePreview(siteSettings.heroImage);
     setLogoImagePreview(siteSettings.logoImage); setAboutImagePreview(siteSettings.aboutHeroImage);
     setHeroImageAlt(siteSettings.heroImageAlt || ''); setAboutHeroImageAlt(siteSettings.aboutHeroImageAlt || '');
-    setDefaultCraftingTime(siteSettings.defaultCraftingTime || '4 - 8 Weeks');
-    setDefaultOrigin(siteSettings.defaultOrigin || 'Surat, Gujarat, India');
-    setDefaultCustomization(siteSettings.defaultCustomization || 'Available on Request');
-    setDefaultEmbroidery(siteSettings.defaultEmbroidery || 'Zari, Zardozi, Resham & Stones');
-    setDefaultShipping(siteSettings.defaultShipping || 'Worldwide Express Delivery');
-    setQuickFactsTitle(siteSettings.quickFactsTitle || 'Atelier Quick Facts');
-    setLabelCraftingTime(siteSettings.labelCraftingTime || 'Crafting Time');
-    setLabelOrigin(siteSettings.labelOrigin || 'Origin');
-    setLabelCustomization(siteSettings.labelCustomization || 'Customization');
-    setLabelEmbroidery(siteSettings.labelEmbroidery || 'Embroidery Handwork');
-    setLabelShipping(siteSettings.labelShipping || 'Shipping');
     setBacklinksText(siteSettings.backlinksText || '');
     setFacebookUrl(siteSettings.facebookUrl || '');
     setTrustBadge1Title(siteSettings.trustBadge1Title || '100% Authentic Handloom');
@@ -739,17 +686,6 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
       showroomHours, 
       instagramUrl, 
       aboutText,
-      defaultCraftingTime,
-      defaultOrigin,
-      defaultCustomization,
-      defaultEmbroidery,
-      defaultShipping,
-      quickFactsTitle,
-      labelCraftingTime,
-      labelOrigin,
-      labelCustomization,
-      labelEmbroidery,
-      labelShipping,
       backlinksText,
       facebookUrl,
       trustBadge1Title,
@@ -890,101 +826,6 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
           </section>
         </div>
 
-        <section className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-          <div className="flex items-center gap-3 mb-5"><div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center"><Phone size={18} className="text-emerald-400" /></div><div><h3 className="text-sm font-semibold text-white">Contact Information</h3><p className="text-xs text-gray-500">How customers can reach you</p></div></div>
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium"><MessageCircle size={12} className="inline mr-1.5" />WhatsApp Number</label><input type="text" value={whatsappNumber} onChange={(e) => setWhatsappNumber(e.target.value)} className={inputClass} placeholder="917359747911" /></div>
-              <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium"><Phone size={12} className="inline mr-1.5" />Phone</label><input type="text" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} placeholder="+91 73597 47911" /></div>
-            </div>
-            <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium"><Mail size={12} className="inline mr-1.5" />Email</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="rachitcreation@gmail.com" /></div>
-            <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium"><MapPin size={12} className="inline mr-1.5" />Address</label><input type="text" value={address} onChange={(e) => setAddress(e.target.value)} className={inputClass} placeholder="Full address" /></div>
-            <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium"><MapPin size={12} className="inline mr-1.5" />Google Maps Link (Redirect URL)</label><input type="text" value={googleMapsUrl} onChange={(e) => setGoogleMapsUrl(e.target.value)} className={inputClass} placeholder="https://maps.app.goo.gl/ndARWqQaobT93CUb7" /></div>
-            <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium"><Clock size={12} className="inline mr-1.5" />Showroom Hours</label><input type="text" value={showroomHours} onChange={(e) => setShowroomHours(e.target.value)} className={inputClass} placeholder="Mon - Sat: 10:00 AM - 8:00 PM" /></div>
-            <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Facebook Pixel ID</label><input type="text" value={facebookPixelId} onChange={(e) => setFacebookPixelId(e.target.value)} className={inputClass} placeholder="e.g. 1234567890" /></div>
-          </div>
-        </section>
-
-        <section className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-          <div className="flex items-center gap-3 mb-5"><div className="w-9 h-9 rounded-xl bg-pink-500/10 flex items-center justify-center"><Instagram size={18} className="text-pink-400" /></div><div><h3 className="text-sm font-semibold text-white">Social Media</h3><p className="text-xs text-gray-500">Your social media presence</p></div></div>
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Instagram URL</label><input type="url" value={instagramUrl} onChange={(e) => setInstagramUrl(e.target.value)} className={inputClass} placeholder="https://www.instagram.com/rachit__creation/" /></div>
-              <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Facebook URL</label><input type="url" value={facebookUrl} onChange={(e) => setFacebookUrl(e.target.value)} className={inputClass} placeholder="https://www.facebook.com/..." /></div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Pinterest URL</label><input type="url" value={pinterestUrl} onChange={(e) => setPinterestUrl(e.target.value)} className={inputClass} placeholder="https://www.pinterest.com/..." /></div>
-              <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Twitter (X) URL</label><input type="url" value={twitterUrl} onChange={(e) => setTwitterUrl(e.target.value)} className={inputClass} placeholder="https://x.com/..." /></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-          <div className="flex items-center gap-3 mb-5"><div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center"><Gem size={18} className="text-[#C5A059]" /></div><div><h3 className="text-sm font-semibold text-white">Atelier Quick Facts Customization</h3><p className="text-xs text-gray-500">Customize the Quick Facts section title, field names, and default fallback values</p></div></div>
-          <div className="space-y-5">
-            <div>
-              <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Quick Facts Section Title</label>
-              <input type="text" value={quickFactsTitle} onChange={(e) => setQuickFactsTitle(e.target.value)} className={inputClass} placeholder="e.g., Atelier Quick Facts" />
-            </div>
-            
-            <div className="border-t border-gray-800/80 pt-4 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Crafting Time Field Label</label>
-                  <input type="text" value={labelCraftingTime} onChange={(e) => setLabelCraftingTime(e.target.value)} className={inputClass} placeholder="Crafting Time" />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Default Crafting Time Value</label>
-                  <input type="text" value={defaultCraftingTime} onChange={(e) => setDefaultCraftingTime(e.target.value)} className={inputClass} placeholder="e.g., 4 - 8 Weeks" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Origin Field Label</label>
-                  <input type="text" value={labelOrigin} onChange={(e) => setLabelOrigin(e.target.value)} className={inputClass} placeholder="Origin" />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Default Origin Value</label>
-                  <input type="text" value={defaultOrigin} onChange={(e) => setDefaultOrigin(e.target.value)} className={inputClass} placeholder="e.g., Surat, Gujarat, India" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Customization Field Label</label>
-                  <input type="text" value={labelCustomization} onChange={(e) => setLabelCustomization(e.target.value)} className={inputClass} placeholder="Customization" />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Default Customization Value</label>
-                  <input type="text" value={defaultCustomization} onChange={(e) => setDefaultCustomization(e.target.value)} className={inputClass} placeholder="e.g., Available on Request" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Embroidery Field Label</label>
-                  <input type="text" value={labelEmbroidery} onChange={(e) => setLabelEmbroidery(e.target.value)} className={inputClass} placeholder="Embroidery Handwork" />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Default Embroidery Value</label>
-                  <input type="text" value={defaultEmbroidery} onChange={(e) => setDefaultEmbroidery(e.target.value)} className={inputClass} placeholder="e.g., Zari, Zardozi, Resham & Stones" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Shipping Field Label</label>
-                  <input type="text" value={labelShipping} onChange={(e) => setLabelShipping(e.target.value)} className={inputClass} placeholder="Shipping" />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Default Shipping Value</label>
-                  <input type="text" value={defaultShipping} onChange={(e) => setDefaultShipping(e.target.value)} className={inputClass} placeholder="e.g., Worldwide Express Delivery" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <section className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
           <div className="flex items-center gap-3 mb-5"><div className="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center"><Settings size={18} className="text-[#C5A059]" /></div><div><h3 className="text-sm font-semibold text-white">SEO Backlinks</h3><p className="text-xs text-gray-500">Manage external search engine optimization backlinks in the footer</p></div></div>

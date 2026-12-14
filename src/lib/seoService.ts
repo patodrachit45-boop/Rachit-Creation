@@ -172,7 +172,7 @@ export function getProductSchema(product: Product, settings: SiteSettings) {
     '@id': `https://raccreation.com/product/${product.id}#product`,
     'name': product.name,
     'image': [imageUrl],
-    'description': product.description || `Exquisite handcrafted ${product.category} lehenga by Rachit Creation.`,
+    'description': product.description || `Exquisite handcrafted ${product.category} by Rachit Creation.`,
     'sku': product.id,
     'mpn': product.id,
     'gtin13': gtin,
@@ -201,7 +201,7 @@ export function getProductSchema(product: Product, settings: SiteSettings) {
           'name': 'Ananya Sharma'
         },
         'datePublished': '2026-01-15',
-        'reviewBody': `Exquisite ${product.category.toLowerCase()} lehenga crafted to perfection. Royal handwork embroidery and incredible quality!`,
+        'reviewBody': `Exquisite ${product.category.toLowerCase()} crafted to perfection. Royal handwork and incredible quality!`,
         'reviewRating': {
           '@type': 'Rating',
           'ratingValue': '5',
