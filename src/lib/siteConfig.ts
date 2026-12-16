@@ -5,14 +5,7 @@
 
 // ── Categories ────────────────────────────────────────────────────────
 
-export const CATEGORIES = [
-
-
-
-
-
-
-  'Saree'] as const;
+export const CATEGORIES = ['Saree'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 // ── Site Settings ─────────────────────────────────────────────────────
@@ -32,6 +25,10 @@ export interface SiteSettings {
   facebookPixelId: string;
   pinterestUrl: string;
   twitterUrl: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string;
+  footerDescription?: string;
   defaultCraftingTime?: string;
   defaultOrigin?: string;
   defaultCustomization?: string;
@@ -71,13 +68,17 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   phone: '+91 73597 47911',
   address: 'Surat, Gujarat, India',
   showroomHours: 'Mon - Sat: 10:00 AM - 8:00 PM',
+  seoTitle: 'Rachit Creation — Luxury Handcrafted Sarees',
+  seoDescription: 'Rachit Creation — Exquisite handcrafted sarees from Surat, Gujarat. Discover luxury craftsmanship for every celebration.',
+  seoKeywords: 'Rachit Creation, luxury sarees, handcrafted sarees Surat, designer sarees, Indian handloom sarees',
+  footerDescription: 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.',
   isUnderMaintenance: false,
   maintenanceMessage: 'We are currently curating our exclusive new saree collection and updating the website. Please check back shortly or connect with us directly on WhatsApp.',
-  aboutText: `RACHIT CREATION is a premier luxury lehenga brand based in Surat, Gujarat. We specialize in crafting exquisite bridal, designer, girlish, and heavy lehengas that celebrate the artistry of Indian craftsmanship.
+  aboutText: `RACHIT CREATION is a premier luxury saree brand based in Surat, Gujarat. We specialize in crafting exquisite handcrafted sarees that celebrate the artistry of Indian craftsmanship.
 
-Each piece is meticulously handcrafted using premium fabrics and adorned with intricate Zari, Zardozi, Kundan, and stone work. Our master artisans pour their heart and soul into every stitch, ensuring that each lehenga is a masterpiece worthy of your most special celebrations.
+Each piece is meticulously handcrafted using premium fabrics and adorned with intricate Zari, Zardozi, Kundan, and stone work. Our master artisans pour their heart and soul into every weave, ensuring that each saree is a masterpiece worthy of your most special celebrations.
 
-From opulent bridal ensembles to contemporary designer pieces, our collections are curated to help every woman feel like royalty on her special day.`,
+From timeless heritage drapes to contemporary luxury creations, our saree collection is curated to help every woman feel radiant on her special day.`,
   aboutHeroImage: '/images/products/regenerated_image_1779377157645.png',
   googleMapsUrl: 'https://maps.app.goo.gl/ndARWqQaobT93CUb7',
   facebookPixelId: '',
@@ -94,7 +95,7 @@ From opulent bridal ensembles to contemporary designer pieces, our collections a
   labelCustomization: 'Customization',
   labelEmbroidery: 'Embroidery Handwork',
   labelShipping: 'Shipping',
-  backlinksText: 'Rachit Creation | https://raccreation.com/\nBridal Lehengas Surat | https://raccreation.com/category/Bridal\nDesigner Lehengas Surat | https://raccreation.com/category/Designer',
+  backlinksText: 'Rachit Creation | https://raccreation.com/\nSarees Surat | https://raccreation.com/category/Saree',
   facebookUrl: 'https://www.facebook.com/rachitcreation/',
   trustBadge1Title: '100% Authentic Handloom',
   trustBadge1Desc: 'Certified traditional handwork and embroidery',
@@ -102,22 +103,22 @@ From opulent bridal ensembles to contemporary designer pieces, our collections a
   trustBadge2Desc: 'Direct chat verification and order protection',
   trustBadge3Title: 'Global Express Shipping',
   trustBadge3Desc: 'Safe delivery with international transit tracking',
-  heroImageAlt: 'Rachit Creation luxury bridal lehenga display',
-  aboutHeroImageAlt: 'Mahesh Patodiya designing luxury lehengas at Rachit Creation',
+  heroImageAlt: 'Rachit Creation luxury saree display',
+  aboutHeroImageAlt: 'Mahesh Patodiya designing luxury sarees at Rachit Creation',
   termsOfServiceText: `## 1. Services and Orders
-Rachit Creation specializes in manufacturing premium, high-quality, handcrafted bridal, designer, girlish, and heavy lehengas. All products presented on our website are subject to availability. Orders initiated through our website are structured as catalogs of interest. Selecting "Order" or "Inquire" opens a communication link to finalize tailoring parameters, fabrics, sizing, and payment details directly on WhatsApp.
+Rachit Creation specializes in manufacturing premium, high-quality, handcrafted sarees. All products presented on our website are subject to availability. Orders initiated through our website are structured as catalogs of interest. Selecting "Order" or "Inquire" opens a communication link to finalize fabrics, finishing, and payment details directly on WhatsApp.
 
 ## 2. Tailoring and Crafting Timelines
-Our custom and hand-embroidered outfits require time-intensive craftsmanship. Bridal and heavy lehengas typically require 4 to 8 weeks to tailor and assemble. We ask clients to plan and book orders well in advance of their ceremony dates to accommodate design schedules and transit windows.
+Our custom and hand-embroidered sarees require time-intensive craftsmanship. Custom handloom and heavily embroidered sarees typically require 2 to 6 weeks to weave and finish. We ask clients to plan and book orders well in advance of their ceremony dates to accommodate design schedules and transit windows.
 
 ## 3. Fabric and Craft Handwork Variance
-Many of our collections utilize natural fibers, hand-loomed textiles, and hand-embroidered stone, Zardozi, and Zari details. Slight variations in color tones, embroidery layout, and finishing details are inherent to hand-tailored garments and represent a celebration of authentic Indian craftsmanship rather than a product defect.
+Many of our collections utilize natural fibers, hand-loomed textiles, and hand-embroidered stone, Zardozi, and Zari details. Slight variations in color tones, weave texture, and finishing details are inherent to hand-crafted garments and represent a celebration of authentic Indian craftsmanship rather than a product defect.
 
 ## 4. Deliveries and Shipping
 We provide domestic shipping within India and express international delivery. Delivery fees, transit timelines, and custom declarations are calculated during purchase checkout discussions on WhatsApp. International buyers are solely responsible for local custom duties, import taxes, or delivery clearance protocols requested in their home country.
 
 ## 5. Returns, Cancellations, and Refunds
-Because custom-tailored lehengas are individually crafted to unique customer body sizes and bespoke design choices, customized lehengas cannot be canceled, returned, or refunded once production or fabric sourcing has commenced. For standard off-the-shelf catalog items, return eligibility is governed by individual agreements reached during WhatsApp checkout confirmation.`,
+Because custom-crafted sarees are individually tailored to unique design choices and finishing requests, customized orders cannot be canceled, returned, or refunded once production or weaving has commenced. For standard off-the-shelf catalog items, return eligibility is governed by individual agreements reached during WhatsApp checkout confirmation.`,
 };
 
 // ── Blogs ─────────────────────────────────────────────────────────────
@@ -135,50 +136,42 @@ export interface BlogPost {
 export const DEFAULT_BLOGS: BlogPost[] = [
   {
     id: 'blog1',
-    title: 'How to Choose the Perfect Bridal Lehenga for Your Big Day',
-    excerpt: 'Selecting a bridal lehenga is a monumental decision. Discover our curation guide on choosing colors, styles, and embroideries that highlight your personality.',
-    content: `Selecting your bridal lehenga is one of the most exciting yet monumental styling decisions you will make for your wedding. With countless styles, fabrics, and embroideries available, it is easy to feel overwhelmed. Here is our master curation guide to help you find the lehenga of your dreams.
+    title: 'How to Choose the Perfect Saree for Your Special Occasion',
+    excerpt: 'Selecting a timeless saree is a memorable decision. Discover our curation guide on choosing weaves, fabrics, colors, and handwork that highlight your elegance.',
+    content: `Selecting your saree is one of the most exciting styling decisions you will make for any celebration. With countless weaves, fabrics, and embroideries available, here is our master curation guide to help you find the saree of your dreams.
 
 ### 1. Identify Your Style
-Are you a classic traditionalist who loves opulent, heavy embroidery, or do you prefer contemporary silhouettes with minimalist detailing? Clarifying your personal aesthetic is the first and most crucial step. Traditional brides often lean towards classic Zardozi and Kundan work, while modern brides may opt for metallic thread embroidery, lighter fabrics, and pastel shades.
+Are you drawn to opulent traditional zari work, or do you prefer contemporary silhouettes with minimalist borders? Clarifying your personal aesthetic is the first and most crucial step.
 
-### 2. Choose the Right Silhouette
-Lehengas come in various cuts, including A-line, mermaid, flared, and panelled:
-- **A-Line**: Fits at the waist and flares out gradually. Works beautifully on almost all body types.
-- **Flared**: Features dramatic volume and multiple gathers. Ideal for brides who want a royal look.
-- **Mermaid/Fish-cut**: Fitted from the waist to the knees and flares out at the bottom. Accentuates curves.
+### 2. Select a Harmonious Color Palette
+While classic crimson, maroon, and gold remain timeless choices, contemporary celebrations feature diverse colors. Pastel pinks, blush gold, mint green, and deep jewel tones like royal blue and emerald have gained massive popularity.
 
-### 3. Select a Harmonious Color Palette
-While classic crimson and maroon remain timeless choices, contemporary weddings feature diverse colors. Pastel pinks, blush gold, mint green, and deep jewel tones like royal blue and emerald have gained massive popularity. Choose a color that complements your skin undertones and the venue lighting.
+### 3. Fabric Matters
+The fabric of your saree dictates its drape and comfort. Rich handloom weaves are perfect for grand ceremonies, while lightweight georgette and chiffon drape gracefully for festive receptions.
 
-### 4. Fabric Matters
-The fabric of your lehenga dictates its drape and comfort. Heavy silk and velvet are perfect for winter weddings and create a structured, grand aesthetic. Lightweight fabrics like georgette, chiffon, and net drape gracefully, making them ideal for summer or destination weddings.
-
-At Rachit Creation, we specialize in customizing lehengas to fit your body type, color preferences, and wedding theme. Drop us a message on WhatsApp or visit our showroom to begin designing your dream lehenga!`,
+At Rachit Creation, we specialize in curating handcrafted sarees tailored to your preferences. Drop us a message on WhatsApp or visit our showroom to explore our collection!`,
     imageUrl: '/images/products/regenerated_image_1779296299562.png',
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 5, // 5 days ago
+    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 5,
   },
   {
     id: 'blog2',
     title: 'The Exquisite Art of Zardozi and Zari Embroidery',
-    excerpt: 'Explore the rich history and meticulous craftsmanship behind Zari and Zardozi work, the gold embroideries that adorn luxury lehengas.',
-    content: `Indian bridal luxury is incomplete without the shimmering gold and silver details of Zari and Zardozi embroidery. These crafts have adorned royal garments for centuries, representing the peak of Indian textile craftsmanship.
+    excerpt: 'Explore the rich history and meticulous craftsmanship behind Zari and Zardozi work, the gold embroideries that adorn luxury sarees.',
+    content: `Indian luxury textiles are incomplete without the shimmering gold and silver details of Zari and Zardozi embroidery. These crafts have adorned royal garments for centuries, representing the peak of Indian textile artistry.
 
 ### History of the Art
-Zardozi, an ancient Persian craft meaning "gold sewing," was brought to India and flourished under the patronage of the Mughal emperors. Originally, genuine gold and silver wires (Zari) were woven onto rich silks, velvets, and brocades, and decorated with precious pearls and emeralds.
+Zardozi, an ancient craft meaning "gold sewing," flourished in India across royal courts. Genuine metallic threads were woven onto rich silks and brocades with intricate hand-stitched motifs.
 
 ### The Crafting Process
-Today, master artisans continue to practice this craft by hand. The fabric is stretched tightly over a large wooden frame, known as the *Adda*. Using specialized hooks, the artisan guides metallic threads, dabka, sequins, and stones onto the fabric. 
+Master artisans continue to practice this craft by hand. The fabric is stretched tightly over a wooden frame, known as the *Adda*, where artisans guide metallic threads, dabka, sequins, and stones onto every border and pallu.
 
-Every single flower petal, border pattern, and motif is hand-stitched. It takes multiple artisans anywhere from 100 to over 500 hours to complete a single heavy bridal lehenga at Rachit Creation.
-
-### How to Maintain Zari and Zardozi Lehengas
+### How to Maintain Handcrafted Zari Sarees
 Because metallic threads can tarnish when exposed to moisture and air:
-- **Storage**: Never store your lehenga in a plastic bag. Wrap it in a pure white cotton muslin cloth.
-- **Folding**: Fold the embroidery inward to prevent threads from catching.
-- **Cleaning**: Only dry-clean when absolutely necessary, and ensure they specialize in luxury bridal wear.`,
+- **Storage**: Never store your saree in a plastic bag. Wrap it in a pure white cotton muslin cloth.
+- **Folding**: Refold periodically so zari borders do not crease along the same lines.
+- **Cleaning**: Dry-clean only with specialists experienced in handcrafted luxury sarees.`,
     imageUrl: '/images/products/regenerated_image_1779377157645.png',
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 12, // 12 days ago
+    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 12,
   }
 ];
 
@@ -224,20 +217,20 @@ export interface FAQ {
 export const DEFAULT_FAQS: FAQ[] = [
   {
     id: 'faq1',
-    question: "Do you offer customization on lehengas?",
-    answer: "Yes! At Rachit Creation, we specialize in high-end customization. We can modify color schemes, embroidery density, sleeve lengths, neckline cuts, and blouse sizes to fit your specific requests.",
+    question: "Do you offer customization on sarees?",
+    answer: "Yes! At Rachit Creation, we can assist with blouse tailoring details, fall & pico finishing, and custom color or embroidery requests on select saree designs.",
     createdAt: Date.now()
   },
   {
     id: 'faq2',
-    question: "How long does it take to deliver a custom bridal lehenga?",
-    answer: "Custom bridal lehengas take approximately 4 to 8 weeks to craft, depending on the complexity of the hand embroidery (Zari, Zardozi, and hand stone work). We recommend placing orders well in advance of your wedding date.",
+    question: "How long does delivery take for saree orders?",
+    answer: "Ready-to-ship sarees are dispatched promptly within 2 to 4 business days. Custom handcrafted sarees take approximately 2 to 6 weeks depending on embroidery complexity.",
     createdAt: Date.now()
   },
   {
     id: 'faq3',
     question: "Do you ship worldwide?",
-    answer: "Yes, we ship our luxury lehengas internationally to the US, UK, Canada, Australia, UAE, and other global destinations with trusted express shipping partners.",
+    answer: "Yes, we ship our luxury sarees internationally to the US, UK, Canada, Australia, UAE, and other global destinations with trusted express shipping partners.",
     createdAt: Date.now()
   },
   {
@@ -263,42 +256,42 @@ export const DEFAULT_TESTIMONIALS: Testimonial[] = [
     id: 't1',
     name: 'Priya Sharma',
     location: 'Mumbai',
-    text: 'Absolutely stunning bridal lehenga! The craftsmanship is beyond anything I\'ve seen. Rachit Creation made my wedding day truly special.',
+    text: 'Absolutely stunning handcrafted saree! The craftsmanship is beyond anything I\'ve seen. Rachit Creation made my wedding celebration truly special.',
     rating: 5,
   },
   {
     id: 't2',
     name: 'Ananya Patel',
     location: 'Ahmedabad',
-    text: 'The designer lehenga I ordered was even more beautiful in person. The attention to detail and the quality of embroidery is exceptional.',
+    text: 'The saree I ordered was even more beautiful in person. The attention to detail and the quality of embroidery is exceptional.',
     rating: 5,
   },
   {
     id: 't3',
     name: 'Sneha Reddy',
     location: 'Hyderabad',
-    text: 'I ordered a heavy lehenga for my sister\'s wedding and the entire family was in awe. The colors, the fabric, the work — everything was perfect.',
+    text: 'I ordered sarees for my sister\'s wedding and the entire family was in awe. The colors, the fabric, the work — everything was perfect.',
     rating: 5,
   },
   {
     id: 't4',
     name: 'Riya Mehta',
     location: 'Surat',
-    text: 'Being local to Surat, I visited their showroom and the collection blew me away. The staff was incredibly helpful.',
+    text: 'Being local to Surat, I visited their showroom and the saree collection blew me away. The staff was incredibly helpful.',
     rating: 5,
   },
   {
     id: 't5',
     name: 'Kavya Singh',
     location: 'Delhi',
-    text: 'Ordered online and was nervous, but the lehenga arrived exactly as shown. Fast WhatsApp communication and timely delivery. Highly recommend!',
+    text: 'Ordered online and was nervous, but the saree arrived exactly as shown. Fast WhatsApp communication and timely delivery. Highly recommend!',
     rating: 5,
   },
   {
     id: 't6',
     name: 'Divya Joshi',
     location: 'Bangalore',
-    text: 'The girlish collection is perfect for young women. My daughter loved her lehenga for the engagement ceremony. Elegant yet modern.',
+    text: 'The collection is gorgeous and timeless. My mother and I loved our sarees for the family ceremony. Elegant yet modern.',
     rating: 5,
   }
 ];
@@ -310,7 +303,7 @@ export interface ReelItem {
   title: string;
   videoUrl: string;
   posterUrl: string;
-  category?: 'Bridal' | 'Girlish' | 'Designer' | 'Heavy';
+  category?: string;
   productId?: string;
   productName?: string;
   price?: number;
@@ -318,56 +311,7 @@ export interface ReelItem {
   createdAt?: number;
 }
 
-export const DEFAULT_REELS: ReelItem[] = [
-  {
-    id: 'reel1',
-    title: 'Royal Velvet Zardozi Bridal Lehenga — AI Couture Showcase',
-    videoUrl: 'https://cdn.coverr.co/videos/coverr-fashion-model-in-red-dress-5743/1080p.mp4',
-    posterUrl: '/images/products/regenerated_image_1779296299562.png',
-    category: 'Bridal',
-    productId: 'b3',
-    productName: 'Royal Velvet Bridal Lehenga Vol 3',
-    price: 185000,
-    instagramUrl: 'https://www.instagram.com/rachit__creation/',
-    createdAt: Date.now() - 100000
-  },
-  {
-    id: 'reel2',
-    title: 'Gold Heritage Handloom Embroidery & Velvet Flare',
-    videoUrl: 'https://cdn.coverr.co/videos/coverr-fashion-runway-show-6548/1080p.mp4',
-    posterUrl: '/images/products/regenerated_image_1779377157645.png',
-    category: 'Designer',
-    productId: 'd41',
-    productName: 'Gold Heritage Designer Lehenga',
-    price: 145000,
-    instagramUrl: 'https://www.instagram.com/rachit__creation/',
-    createdAt: Date.now() - 200000
-  },
-  {
-    id: 'reel3',
-    title: 'Twirling Pastels & Hand-Beaded Chiffon Flare',
-    videoUrl: 'https://cdn.coverr.co/videos/coverr-[#C5A059]-fashion-shoot-5142/1080p.mp4',
-    posterUrl: '/images/products/regenerated_image_1779296299562.png',
-    category: 'Girlish',
-    productId: 'g21',
-    productName: 'Blush Floral Girlish Lehenga',
-    price: 85000,
-    instagramUrl: 'https://www.instagram.com/rachit__creation/',
-    createdAt: Date.now() - 300000
-  },
-  {
-    id: 'reel4',
-    title: 'Opulent Crimson Wedding Ensemble — Signature Handwork',
-    videoUrl: 'https://cdn.coverr.co/videos/coverr-model-wearing-elegant-red-outfit-4321/1080p.mp4',
-    posterUrl: '/images/products/regenerated_image_1779377157645.png',
-    category: 'Heavy',
-    productId: 'h54',
-    productName: 'Crimson Opulence Heavy Lehenga',
-    price: 210000,
-    instagramUrl: 'https://www.instagram.com/rachit__creation/',
-    createdAt: Date.now() - 400000
-  }
-];
+export const DEFAULT_REELS: ReelItem[] = [];
 
 // ── Utility Functions ─────────────────────────────────────────────────
 

@@ -190,12 +190,20 @@ export const useStore = create<StoreState>()((set) => ({
       if (typeof window !== 'undefined') {
         const localMaint = localStorage.getItem('rachit_maintenance_fallback');
         const localMsg = localStorage.getItem('rachit_maintenance_message_fallback');
-        if (localMaint !== null || localMsg !== null) {
+        const localSeoTitle = localStorage.getItem('rachit_seo_title_fallback');
+        const localSeoDesc = localStorage.getItem('rachit_seo_description_fallback');
+        const localSeoKw = localStorage.getItem('rachit_seo_keywords_fallback');
+        const localFooterDesc = localStorage.getItem('rachit_footer_description_fallback');
+        if (localMaint !== null || localMsg !== null || localSeoTitle !== null || localSeoDesc !== null || localSeoKw !== null || localFooterDesc !== null) {
           set((s) => ({
             siteSettings: {
               ...s.siteSettings,
               ...(localMaint !== null ? { isUnderMaintenance: localMaint === 'true' } : {}),
               ...(localMsg !== null ? { maintenanceMessage: localMsg } : {}),
+              ...(localSeoTitle !== null ? { seoTitle: localSeoTitle } : {}),
+              ...(localSeoDesc !== null ? { seoDescription: localSeoDesc } : {}),
+              ...(localSeoKw !== null ? { seoKeywords: localSeoKw } : {}),
+              ...(localFooterDesc !== null ? { footerDescription: localFooterDesc } : {}),
             },
             isSettingsLoading: false,
           }));
@@ -321,6 +329,18 @@ export const useStore = create<StoreState>()((set) => ({
       }
       if (us.maintenanceMessage !== undefined && typeof window !== 'undefined') {
         localStorage.setItem('rachit_maintenance_message_fallback', us.maintenanceMessage);
+      }
+      if (us.seoTitle !== undefined && typeof window !== 'undefined') {
+        localStorage.setItem('rachit_seo_title_fallback', us.seoTitle);
+      }
+      if (us.seoDescription !== undefined && typeof window !== 'undefined') {
+        localStorage.setItem('rachit_seo_description_fallback', us.seoDescription);
+      }
+      if (us.seoKeywords !== undefined && typeof window !== 'undefined') {
+        localStorage.setItem('rachit_seo_keywords_fallback', us.seoKeywords);
+      }
+      if (us.footerDescription !== undefined && typeof window !== 'undefined') {
+        localStorage.setItem('rachit_footer_description_fallback', us.footerDescription);
       }
       set((s) => ({ siteSettings: { ...s.siteSettings, ...us } }));
       return { success: true };

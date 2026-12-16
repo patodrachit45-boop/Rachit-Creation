@@ -11,7 +11,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MaintenanceScreen from './components/MaintenanceScreen';
 import { PageSkeleton } from './components/LoadingSkeleton';
-import { useCanonicalURL } from './lib/seoService';
+import { useCanonicalURL, setSiteMetaTags } from './lib/seoService';
 
 const Home = lazy(() => import('./pages/Home'));
 const Category = lazy(() => import('./pages/Category'));
@@ -46,6 +46,14 @@ function AnalyticsTracker() {
   useCanonicalURL();
   const { siteSettings } = useStore();
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    setSiteMetaTags({
+      title: siteSettings.seoTitle,
+      description: siteSettings.seoDescription,
+      keywords: siteSettings.seoKeywords,
+    });
+  }, [siteSettings.seoTitle, siteSettings.seoDescription, siteSettings.seoKeywords]);
 
   useEffect(() => {
     if (siteSettings.facebookPixelId && typeof window !== 'undefined') {

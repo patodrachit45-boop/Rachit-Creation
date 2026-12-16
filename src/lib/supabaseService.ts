@@ -97,6 +97,10 @@ export interface ExtraData {
   twitterUrl?: string;
   isUnderMaintenance?: boolean;
   maintenanceMessage?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string;
+  footerDescription?: string;
   blogs?: BlogPost[];
   faqs?: FAQ[];
   teamMembers?: TeamMember[];
@@ -183,8 +187,12 @@ function dbToSettings(row: any): SiteSettings {
     trustBadge3Title: extraData.trustBadge3Title || 'Global Express Shipping',
     trustBadge3Desc: extraData.trustBadge3Desc || 'Safe delivery with international transit tracking',
     termsOfServiceText: extraData.termsOfServiceText || '',
-    heroImageAlt: extraData.heroImageAlt || 'Rachit Creation luxury bridal lehenga display',
-    aboutHeroImageAlt: extraData.aboutHeroImageAlt || 'Mahesh Patodiya designing luxury lehengas at Rachit Creation',
+    heroImageAlt: extraData.heroImageAlt || 'Rachit Creation luxury saree display',
+    aboutHeroImageAlt: extraData.aboutHeroImageAlt || 'Mahesh Patodiya designing luxury sarees at Rachit Creation',
+    seoTitle: extraData.seoTitle || (typeof window !== 'undefined' ? localStorage.getItem('rachit_seo_title_fallback') : '') || 'Rachit Creation — Luxury Handcrafted Sarees',
+    seoDescription: extraData.seoDescription || (typeof window !== 'undefined' ? localStorage.getItem('rachit_seo_description_fallback') : '') || 'Rachit Creation — Exquisite handcrafted sarees from Surat, Gujarat. Discover luxury craftsmanship for every celebration.',
+    seoKeywords: extraData.seoKeywords || (typeof window !== 'undefined' ? localStorage.getItem('rachit_seo_keywords_fallback') : '') || 'Rachit Creation, luxury sarees, handcrafted sarees Surat, designer sarees, Indian handloom sarees',
+    footerDescription: extraData.footerDescription || (typeof window !== 'undefined' ? localStorage.getItem('rachit_footer_description_fallback') : '') || 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.',
     isUnderMaintenance: extraData.isUnderMaintenance !== undefined
       ? extraData.isUnderMaintenance
       : (typeof window !== 'undefined' ? localStorage.getItem('rachit_maintenance_fallback') === 'true' : false),
@@ -569,6 +577,10 @@ export async function updateSiteSettingsInSupabase(
   if (settings.aboutHeroImageAlt !== undefined) existingExtra.aboutHeroImageAlt = settings.aboutHeroImageAlt;
   if (settings.isUnderMaintenance !== undefined) existingExtra.isUnderMaintenance = settings.isUnderMaintenance;
   if (settings.maintenanceMessage !== undefined) existingExtra.maintenanceMessage = settings.maintenanceMessage;
+  if (settings.seoTitle !== undefined) existingExtra.seoTitle = settings.seoTitle;
+  if (settings.seoDescription !== undefined) existingExtra.seoDescription = settings.seoDescription;
+  if (settings.seoKeywords !== undefined) existingExtra.seoKeywords = settings.seoKeywords;
+  if (settings.footerDescription !== undefined) existingExtra.footerDescription = settings.footerDescription;
 
   if (settings.aboutText !== undefined) {
     aboutTextVal = settings.aboutText;

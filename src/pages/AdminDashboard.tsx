@@ -608,6 +608,10 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
 
   const [isUnderMaintenance, setIsUnderMaintenance] = useState(siteSettings.isUnderMaintenance || false);
   const [maintenanceMessage, setMaintenanceMessage] = useState(siteSettings.maintenanceMessage || '');
+  const [seoTitle, setSeoTitle] = useState(siteSettings.seoTitle || 'Rachit Creation — Luxury Handcrafted Sarees');
+  const [seoDescription, setSeoDescription] = useState(siteSettings.seoDescription || 'Rachit Creation — Exquisite handcrafted sarees from Surat, Gujarat. Discover luxury craftsmanship for every celebration.');
+  const [seoKeywords, setSeoKeywords] = useState(siteSettings.seoKeywords || 'Rachit Creation, luxury sarees, handcrafted sarees Surat, designer sarees, Indian handloom sarees');
+  const [footerDescription, setFooterDescription] = useState(siteSettings.footerDescription || 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.');
   const [whatsappNumber, setWhatsappNumber] = useState(siteSettings.whatsappNumber);
   const [phone, setPhone] = useState(siteSettings.phone);
   const [email, setEmail] = useState(siteSettings.email);
@@ -648,6 +652,10 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
   useEffect(() => {
     setIsUnderMaintenance(siteSettings.isUnderMaintenance || false);
     setMaintenanceMessage(siteSettings.maintenanceMessage || '');
+    setSeoTitle(siteSettings.seoTitle || 'Rachit Creation — Luxury Handcrafted Sarees');
+    setSeoDescription(siteSettings.seoDescription || 'Rachit Creation — Exquisite handcrafted sarees from Surat, Gujarat. Discover luxury craftsmanship for every celebration.');
+    setSeoKeywords(siteSettings.seoKeywords || 'Rachit Creation, luxury sarees, handcrafted sarees Surat, designer sarees, Indian handloom sarees');
+    setFooterDescription(siteSettings.footerDescription || 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.');
     setWhatsappNumber(siteSettings.whatsappNumber); setPhone(siteSettings.phone); setEmail(siteSettings.email);
     setAddress(siteSettings.address); setGoogleMapsUrl(siteSettings.googleMapsUrl); setShowroomHours(siteSettings.showroomHours); setInstagramUrl(siteSettings.instagramUrl);
     setFacebookPixelId(siteSettings.facebookPixelId || ''); setPinterestUrl(siteSettings.pinterestUrl || ''); setTwitterUrl(siteSettings.twitterUrl || '');
@@ -675,6 +683,10 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
     const settingsPayload: Partial<typeof siteSettings> = { 
       isUnderMaintenance,
       maintenanceMessage,
+      seoTitle,
+      seoDescription,
+      seoKeywords,
+      footerDescription,
       whatsappNumber, 
       phone, 
       email, 
@@ -772,6 +784,61 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
           </div>
         </section>
 
+        {/* Website SEO & Footer Content Section */}
+        <section className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center">
+              <FileText size={18} className="text-[#C5A059]" />
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-white">Website SEO & Footer Content</h3>
+              <p className="text-xs text-gray-500">Edit your Google search preview title/description and your Footer brand description</p>
+            </div>
+          </div>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Website Title (Google &amp; Link Preview)</label>
+              <input
+                type="text"
+                value={seoTitle}
+                onChange={(e) => setSeoTitle(e.target.value)}
+                className={inputClass}
+                placeholder="e.g., Rachit Creation — Luxury Handcrafted Sarees"
+              />
+            </div>
+            <div>
+              <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Website Description (Google &amp; Link Preview)</label>
+              <textarea
+                rows={3}
+                value={seoDescription}
+                onChange={(e) => setSeoDescription(e.target.value)}
+                className={`${inputClass} resize-none`}
+                placeholder="e.g., Exquisite handcrafted sarees from Surat, Gujarat. Discover luxury craftsmanship for every celebration."
+              />
+            </div>
+            <div>
+              <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">SEO Keywords</label>
+              <input
+                type="text"
+                value={seoKeywords}
+                onChange={(e) => setSeoKeywords(e.target.value)}
+                className={inputClass}
+                placeholder="e.g., Rachit Creation, luxury sarees, handcrafted sarees Surat"
+              />
+            </div>
+            <div className="pt-2 border-t border-gray-800/80">
+              <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Footer Brand Description</label>
+              <textarea
+                rows={3}
+                value={footerDescription}
+                onChange={(e) => setFooterDescription(e.target.value)}
+                className={`${inputClass} resize-none`}
+                placeholder="Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion."
+              />
+            </div>
+          </div>
+        </section>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <section className="bg-gray-900 border border-gray-800 rounded-2xl p-6 flex flex-col justify-between">
             <div>
@@ -796,7 +863,7 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
               <div className="mt-4 space-y-3">
                 <div>
                   <label className="block text-xs uppercase tracking-widest text-gray-400 mb-1.5 font-medium">Hero Image Alt Text (SEO)</label>
-                  <input type="text" value={heroImageAlt} onChange={(e) => setHeroImageAlt(e.target.value)} className={inputClass} placeholder="e.g., Rachit Creation luxury bridal lehenga display" />
+                  <input type="text" value={heroImageAlt} onChange={(e) => setHeroImageAlt(e.target.value)} className={inputClass} placeholder="e.g., Rachit Creation luxury saree display" />
                 </div>
               </div>
             </div>
@@ -832,7 +899,7 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
           <div className="space-y-4">
             <div>
               <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Backlinks List (one link per line, format: Anchor Text | URL)</label>
-              <textarea rows={4} value={backlinksText} onChange={(e) => setBacklinksText(e.target.value)} className={`${inputClass} resize-none font-mono`} placeholder="e.g.&#10;Rachit Creation | https://raccreation.com/&#10;Bridal Lehengas Surat | https://raccreation.com/category/Bridal" />
+              <textarea rows={4} value={backlinksText} onChange={(e) => setBacklinksText(e.target.value)} className={`${inputClass} resize-none font-mono`} placeholder="e.g.&#10;Rachit Creation | https://raccreation.com/&#10;Sarees Surat | https://raccreation.com/category/Saree" />
               <p className="text-[10px] text-gray-500 mt-1">Specify high-quality sitewide internal or partner backlinks to render in the footer. Use the format: <code className="text-gray-400">Anchor Text | URL</code> (one per line).</p>
             </div>
           </div>
@@ -917,7 +984,7 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
             </div>
             <div>
               <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Story Photo Alt Text (SEO)</label>
-              <input type="text" value={aboutHeroImageAlt} onChange={(e) => setAboutHeroImageAlt(e.target.value)} className={inputClass} placeholder="e.g., Mahesh Patodiya designing luxury lehengas" />
+              <input type="text" value={aboutHeroImageAlt} onChange={(e) => setAboutHeroImageAlt(e.target.value)} className={inputClass} placeholder="e.g., Mahesh Patodiya designing luxury sarees" />
             </div>
             <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">About Text</label><textarea rows={6} value={aboutText} onChange={(e) => setAboutText(e.target.value)} className={`${inputClass} resize-none`} placeholder="Tell your brand story..." /></div>
           </div>
@@ -1154,7 +1221,7 @@ function BlogsTab({ blogs, onAdd, onUpdate, onDelete, showToast }: BlogsTabProps
               </div>
               <div>
                 <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Image Alt Text (SEO)</label>
-                <input type="text" value={imageAlt} onChange={(e) => setImageAlt(e.target.value)} className="w-full bg-gray-850 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059]/50" placeholder="e.g. Elegant pastel bridal lehenga with delicate embroidery" />
+                <input type="text" value={imageAlt} onChange={(e) => setImageAlt(e.target.value)} className="w-full bg-gray-850 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#C5A059]/50" placeholder="e.g. Elegant pastel saree with delicate embroidery" />
               </div>
               <div>
                 <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Content *</label>

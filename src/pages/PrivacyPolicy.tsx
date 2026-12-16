@@ -55,7 +55,7 @@ export default function PrivacyPolicy() {
             <p>We utilize the collected information to serve you better, specifically for:</p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>Processing and finalizing your orders (which are routed and detailed via WhatsApp).</li>
-              <li>Shipping your bespoke lehengas to your address.</li>
+              <li>Shipping your bespoke sarees to your address.</li>
               <li>Providing customer support and order updates.</li>
               <li>Analyzing website traffic and running target optimization campaigns (e.g. through Facebook Pixel).</li>
             </ul>

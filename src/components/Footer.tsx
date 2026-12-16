@@ -37,7 +37,7 @@ export default function Footer() {
               )}
               <span className="font-serif text-xl tracking-[0.1em] uppercase text-white">Rachit <span className="font-semibold">Creation</span></span>
             </Link>
-            <p className="text-sm leading-relaxed text-gray-400 max-w-xs">Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.</p>
+            <p className="text-sm leading-relaxed text-gray-400 max-w-xs">{siteSettings.footerDescription || 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.'}</p>
           </div>
           <div>
             <h4 className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#C5A059] mb-5 font-semibold">Saree Collection</h4>

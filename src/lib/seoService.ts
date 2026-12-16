@@ -23,6 +23,32 @@ export function setPageTitle(title: string) {
   document.title = title;
 }
 
+export function setSiteMetaTags(opts: { title?: string; description?: string; keywords?: string }) {
+  const upsertMeta = (attr: 'name' | 'property', key: string, value?: string) => {
+    if (!value) return;
+    let tag = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+    if (!tag) {
+      tag = document.createElement('meta');
+      tag.setAttribute(attr, key);
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute('content', value);
+  };
+
+  if (opts.title) {
+    upsertMeta('property', 'og:title', opts.title);
+    upsertMeta('name', 'twitter:title', opts.title);
+  }
+  if (opts.description) {
+    upsertMeta('name', 'description', opts.description);
+    upsertMeta('property', 'og:description', opts.description);
+    upsertMeta('name', 'twitter:description', opts.description);
+  }
+  if (opts.keywords) {
+    upsertMeta('name', 'keywords', opts.keywords);
+  }
+}
+
 // ── Canonical URL Helper & Hook (Enforces HTTPS raccreation.com) ──────
 export function setCanonicalURL(path?: string) {
   let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
@@ -118,7 +144,7 @@ export function getLocalBusinessSchema(settings: SiteSettings) {
           'name': 'Priya Sharma'
         },
         'datePublished': '2026-01-10',
-        'reviewBody': 'Absolutely stunning bridal lehenga! The craftsmanship is beyond anything I have seen. Rachit Creation made my wedding day truly special.',
+        'reviewBody': 'Absolutely stunning handcrafted saree! The craftsmanship is beyond anything I have seen. Rachit Creation made my wedding celebration truly special.',
         'reviewRating': {
           '@type': 'Rating',
           'ratingValue': '5',
@@ -136,7 +162,7 @@ export function getLocalBusinessSchema(settings: SiteSettings) {
           'name': 'Ananya Patel'
         },
         'datePublished': '2026-02-05',
-        'reviewBody': 'The designer lehenga I ordered was even more beautiful in person. Exceptional embroidery and fast international shipping.',
+        'reviewBody': 'The saree I ordered was even more beautiful in person. Exceptional embroidery and fast international shipping.',
         'reviewRating': {
           '@type': 'Rating',
           'ratingValue': '5',
