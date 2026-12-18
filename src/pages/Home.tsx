@@ -5,7 +5,6 @@ import { Star, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect } from 'react';
 import { injectJSONLD, removeJSONLD, getLocalBusinessSchema, getBreadcrumbSchema, setPageTitle } from '../lib/seoService';
-import ShopWithConfidence from '../components/ShopWithConfidence';
 
 export default function Home() {
   const { products, siteSettings, isSettingsLoading } = useStore();
@@ -170,8 +169,6 @@ export default function Home() {
             ))}
           </div>
         )}
-
-        <ShopWithConfidence siteSettings={siteSettings} className="mt-12 max-w-4xl mx-auto" />
       </section>
 
       {/* Testimonials */}
