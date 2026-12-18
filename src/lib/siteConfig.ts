@@ -55,6 +55,13 @@ export interface SiteSettings {
   heroVideoPoster?: string;
   isUnderMaintenance?: boolean;
   maintenanceMessage?: string;
+  confidenceTitle?: string;
+  confidenceItem1?: string;
+  confidenceItem2?: string;
+  confidenceItem3?: string;
+  confidenceItem4?: string;
+  confidenceItem5?: string;
+  confidenceItem6?: string;
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -74,6 +81,13 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   footerDescription: 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.',
   isUnderMaintenance: false,
   maintenanceMessage: 'We are currently curating our exclusive new saree collection and updating the website. Please check back shortly or connect with us directly on WhatsApp.',
+  confidenceTitle: 'Shop with confidence',
+  confidenceItem1: 'No Exchange, Return or Refund',
+  confidenceItem2: 'Order Dispatch After Full Payment',
+  confidenceItem3: 'Top Brand',
+  confidenceItem4: 'Transportation Charges',
+  confidenceItem5: 'Secure Transaction',
+  confidenceItem6: 'Wholesale Price & Wholesale Product (No Retail)',
   aboutText: `RACHIT CREATION is a premier luxury saree brand based in Surat, Gujarat. We specialize in crafting exquisite handcrafted sarees that celebrate the artistry of Indian craftsmanship.
 
 Each piece is meticulously handcrafted using premium fabrics and adorned with intricate Zari, Zardozi, Kundan, and stone work. Our master artisans pour their heart and soul into every weave, ensuring that each saree is a masterpiece worthy of your most special celebrations.

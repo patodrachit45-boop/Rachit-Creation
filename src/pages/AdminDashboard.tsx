@@ -517,6 +517,7 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
 }) {
   const isEditing = !!product;
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const siteSettings = useStore((s) => s.siteSettings);
   const [name, setName] = useState(product?.name || '');
   const [category, setCategory] = useState<ProductCategory>(product?.category || 'Saree');
   const [price, setPrice] = useState<number>(product?.price || 0);
@@ -524,6 +525,22 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
   const [highlights, setHighlights] = useState(product?.highlights || '');
   const [isSoldOut, setIsSoldOut] = useState(product?.isSoldOut || false);
   const [imageAlt, setImageAlt] = useState(product?.imageAlt || '');
+  const [confidenceItem1, setConfidenceItem1] = useState(product?.confidenceItem1 || '');
+  const [confidenceItem2, setConfidenceItem2] = useState(product?.confidenceItem2 || '');
+  const [confidenceItem3, setConfidenceItem3] = useState(product?.confidenceItem3 || '');
+  const [confidenceItem4, setConfidenceItem4] = useState(product?.confidenceItem4 || '');
+  const [confidenceItem5, setConfidenceItem5] = useState(product?.confidenceItem5 || '');
+  const [confidenceItem6, setConfidenceItem6] = useState(product?.confidenceItem6 || '');
+  const [showConfidenceOverrides, setShowConfidenceOverrides] = useState(
+    Boolean(
+      product?.confidenceItem1 ||
+      product?.confidenceItem2 ||
+      product?.confidenceItem3 ||
+      product?.confidenceItem4 ||
+      product?.confidenceItem5 ||
+      product?.confidenceItem6
+    )
+  );
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState(product?.imageUrl || '');
   const [loading, setLoading] = useState(false);
@@ -536,8 +553,8 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
     e.preventDefault(); setLoading(true);
     try {
       if (!isEditing && !imageFile && !imagePreview) { showToast('Please upload a product image', 'error'); return; } const res = isEditing && product
-        ? await onUpdate(product.id, { name, category, price, description, highlights, isSoldOut, imageUrl: product.imageUrl, imageAlt }, imageFile || undefined)
-        : await onAdd({ name, category, price, description, highlights, isSoldOut, imageUrl: imagePreview, imageAlt }, imageFile || undefined);
+        ? await onUpdate(product.id, { name, category, price, description, highlights, isSoldOut, imageUrl: product.imageUrl, imageAlt, confidenceItem1, confidenceItem2, confidenceItem3, confidenceItem4, confidenceItem5, confidenceItem6 }, imageFile || undefined)
+        : await onAdd({ name, category, price, description, highlights, isSoldOut, imageUrl: imagePreview, imageAlt, confidenceItem1, confidenceItem2, confidenceItem3, confidenceItem4, confidenceItem5, confidenceItem6 }, imageFile || undefined);
       showToast(res.success ? `"${name}" ${isEditing ? 'updated' : 'added'}` : (res.error ? `Failed: ${res.error}` : `Failed to ${isEditing ? 'update' : 'add'}`), res.success ? 'success' : 'error');
       if (res.success) onClose();
     } catch { showToast('An error occurred', 'error'); }
@@ -586,6 +603,46 @@ function ProductModal({ product, onClose, onAdd, onUpdate, showToast }: {
           
 
           <div><label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Highlights <span className="normal-case tracking-normal text-gray-600">(optional)</span></label><textarea rows={3} value={highlights} onChange={(e) => setHighlights(e.target.value)} className={`${inputClass} resize-none`} placeholder="Enter highlights separated by newlines..." /></div>
+
+          <div className="border-t border-gray-800 pt-4">
+            <button
+              type="button"
+              onClick={() => setShowConfidenceOverrides(!showConfidenceOverrides)}
+              className="flex items-center justify-between w-full text-left text-xs uppercase tracking-widest text-[#C5A059] font-semibold cursor-pointer"
+            >
+              <span>Shop with Confidence Badges (Optional Override)</span>
+              <ChevronDown size={16} className={`transition-transform ${showConfidenceOverrides ? 'rotate-180' : ''}`} />
+            </button>
+            <p className="text-[11px] text-gray-500 mt-1">Leave blank to use your global defaults from Site Settings.</p>
+            {showConfidenceOverrides && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                <div>
+                  <label className="block text-[11px] text-gray-400 mb-1">1. Return / Exchange Policy</label>
+                  <input type="text" value={confidenceItem1} onChange={(e) => setConfidenceItem1(e.target.value)} className={inputClass} placeholder={siteSettings.confidenceItem1 || 'No Exchange, Return or Refund'} />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-gray-400 mb-1">2. Payment / Dispatch Policy</label>
+                  <input type="text" value={confidenceItem2} onChange={(e) => setConfidenceItem2(e.target.value)} className={inputClass} placeholder={siteSettings.confidenceItem2 || 'Order Dispatch After Full Payment'} />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-gray-400 mb-1">3. Brand Highlight</label>
+                  <input type="text" value={confidenceItem3} onChange={(e) => setConfidenceItem3(e.target.value)} className={inputClass} placeholder={siteSettings.confidenceItem3 || 'Top Brand'} />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-gray-400 mb-1">4. Delivery / Transport Info</label>
+                  <input type="text" value={confidenceItem4} onChange={(e) => setConfidenceItem4(e.target.value)} className={inputClass} placeholder={siteSettings.confidenceItem4 || 'Transportation Charges'} />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-gray-400 mb-1">5. Payment Security</label>
+                  <input type="text" value={confidenceItem5} onChange={(e) => setConfidenceItem5(e.target.value)} className={inputClass} placeholder={siteSettings.confidenceItem5 || 'Secure Transaction'} />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-gray-400 mb-1">6. Wholesale Notice</label>
+                  <input type="text" value={confidenceItem6} onChange={(e) => setConfidenceItem6(e.target.value)} className={inputClass} placeholder={siteSettings.confidenceItem6 || 'Wholesale Price & Wholesale Product (No Retail)'} />
+                </div>
+              </div>
+            )}
+          </div>
           <div className="flex gap-3 pt-3">
             <button type="button" onClick={onClose} className="flex-1 py-3 rounded-xl bg-gray-800 text-gray-300 text-sm font-medium hover:bg-gray-700 transition-colors">Cancel</button>
             <button type="submit" disabled={loading} className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#A8864A] text-white text-sm font-semibold hover:brightness-110 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#C5A059]/20">{loading ? <><Loader2 size={16} className="animate-spin" />Saving...</> : <><Save size={16} />{isEditing ? 'Save Changes' : 'Add Product'}</>}</button>
@@ -612,6 +669,13 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
   const [seoDescription, setSeoDescription] = useState(siteSettings.seoDescription || 'Rachit Creation — Exquisite handcrafted sarees from Surat, Gujarat. Discover luxury craftsmanship for every celebration.');
   const [seoKeywords, setSeoKeywords] = useState(siteSettings.seoKeywords || 'Rachit Creation, luxury sarees, handcrafted sarees Surat, designer sarees, Indian handloom sarees');
   const [footerDescription, setFooterDescription] = useState(siteSettings.footerDescription || 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.');
+  const [confidenceTitle, setConfidenceTitle] = useState(siteSettings.confidenceTitle || 'Shop with confidence');
+  const [confidenceItem1, setConfidenceItem1] = useState(siteSettings.confidenceItem1 || 'No Exchange, Return or Refund');
+  const [confidenceItem2, setConfidenceItem2] = useState(siteSettings.confidenceItem2 || 'Order Dispatch After Full Payment');
+  const [confidenceItem3, setConfidenceItem3] = useState(siteSettings.confidenceItem3 || 'Top Brand');
+  const [confidenceItem4, setConfidenceItem4] = useState(siteSettings.confidenceItem4 || 'Transportation Charges');
+  const [confidenceItem5, setConfidenceItem5] = useState(siteSettings.confidenceItem5 || 'Secure Transaction');
+  const [confidenceItem6, setConfidenceItem6] = useState(siteSettings.confidenceItem6 || 'Wholesale Price & Wholesale Product (No Retail)');
   const [whatsappNumber, setWhatsappNumber] = useState(siteSettings.whatsappNumber);
   const [phone, setPhone] = useState(siteSettings.phone);
   const [email, setEmail] = useState(siteSettings.email);
@@ -656,6 +720,13 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
     setSeoDescription(siteSettings.seoDescription || 'Rachit Creation — Exquisite handcrafted sarees from Surat, Gujarat. Discover luxury craftsmanship for every celebration.');
     setSeoKeywords(siteSettings.seoKeywords || 'Rachit Creation, luxury sarees, handcrafted sarees Surat, designer sarees, Indian handloom sarees');
     setFooterDescription(siteSettings.footerDescription || 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.');
+    setConfidenceTitle(siteSettings.confidenceTitle || 'Shop with confidence');
+    setConfidenceItem1(siteSettings.confidenceItem1 || 'No Exchange, Return or Refund');
+    setConfidenceItem2(siteSettings.confidenceItem2 || 'Order Dispatch After Full Payment');
+    setConfidenceItem3(siteSettings.confidenceItem3 || 'Top Brand');
+    setConfidenceItem4(siteSettings.confidenceItem4 || 'Transportation Charges');
+    setConfidenceItem5(siteSettings.confidenceItem5 || 'Secure Transaction');
+    setConfidenceItem6(siteSettings.confidenceItem6 || 'Wholesale Price & Wholesale Product (No Retail)');
     setWhatsappNumber(siteSettings.whatsappNumber); setPhone(siteSettings.phone); setEmail(siteSettings.email);
     setAddress(siteSettings.address); setGoogleMapsUrl(siteSettings.googleMapsUrl); setShowroomHours(siteSettings.showroomHours); setInstagramUrl(siteSettings.instagramUrl);
     setFacebookPixelId(siteSettings.facebookPixelId || ''); setPinterestUrl(siteSettings.pinterestUrl || ''); setTwitterUrl(siteSettings.twitterUrl || '');
@@ -687,6 +758,13 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
       seoDescription,
       seoKeywords,
       footerDescription,
+      confidenceTitle,
+      confidenceItem1,
+      confidenceItem2,
+      confidenceItem3,
+      confidenceItem4,
+      confidenceItem5,
+      confidenceItem6,
       whatsappNumber, 
       phone, 
       email, 
@@ -835,6 +913,93 @@ function SettingsTab({ siteSettings, onUpdate, showToast }: {
                 className={`${inputClass} resize-none`}
                 placeholder="Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion."
               />
+            </div>
+          </div>
+        </section>
+
+        {/* Shop with Confidence (Product Page Policies) */}
+        <section className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+              <ShieldCheck size={18} className="text-emerald-400" />
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-white">Shop with Confidence (All Products)</h3>
+              <p className="text-xs text-gray-500">Edit the 6 policy &amp; trust points displayed on the website and every product page</p>
+            </div>
+          </div>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">Section Heading</label>
+              <input
+                type="text"
+                value={confidenceTitle}
+                onChange={(e) => setConfidenceTitle(e.target.value)}
+                className={inputClass}
+                placeholder="Shop with confidence"
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">1. Return / Exchange Policy</label>
+                <input
+                  type="text"
+                  value={confidenceItem1}
+                  onChange={(e) => setConfidenceItem1(e.target.value)}
+                  className={inputClass}
+                  placeholder="No Exchange, Return or Refund"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">2. Payment / Dispatch Policy</label>
+                <input
+                  type="text"
+                  value={confidenceItem2}
+                  onChange={(e) => setConfidenceItem2(e.target.value)}
+                  className={inputClass}
+                  placeholder="Order Dispatch After Full Payment"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">3. Brand Highlight</label>
+                <input
+                  type="text"
+                  value={confidenceItem3}
+                  onChange={(e) => setConfidenceItem3(e.target.value)}
+                  className={inputClass}
+                  placeholder="Top Brand"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">4. Delivery / Transport Info</label>
+                <input
+                  type="text"
+                  value={confidenceItem4}
+                  onChange={(e) => setConfidenceItem4(e.target.value)}
+                  className={inputClass}
+                  placeholder="Transportation Charges"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">5. Payment Security</label>
+                <input
+                  type="text"
+                  value={confidenceItem5}
+                  onChange={(e) => setConfidenceItem5(e.target.value)}
+                  className={inputClass}
+                  placeholder="Secure Transaction"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2 font-medium">6. Wholesale Notice</label>
+                <input
+                  type="text"
+                  value={confidenceItem6}
+                  onChange={(e) => setConfidenceItem6(e.target.value)}
+                  className={inputClass}
+                  placeholder="Wholesale Price & Wholesale Product (No Retail)"
+                />
+              </div>
             </div>
           </div>
         </section>

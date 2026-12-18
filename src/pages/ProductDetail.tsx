@@ -6,6 +6,7 @@ import { Heart, ShoppingBag, ChevronRight, ArrowLeft } from 'lucide-react';
 import { motion } from 'motion/react';
 import { injectJSONLD, removeJSONLD, getProductSchema, getBreadcrumbSchema, setMetaRobots, setPageTitle, setCanonicalURL } from '../lib/seoService';
 import { PageSkeleton } from '../components/LoadingSkeleton';
+import ShopWithConfidence from '../components/ShopWithConfidence';
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
@@ -107,7 +108,9 @@ export default function ProductDetail() {
               </div>
             )}
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <ShopWithConfidence siteSettings={siteSettings} product={product} className="mt-7" />
+
+            <div className="mt-7 flex flex-col sm:flex-row gap-3">
               {product.isSoldOut ? (
                 <a href={getWhatsAppOrderLink(siteSettings.whatsappNumber, `${product.name} (Inquire Availability - Sold Out)`, product.price)} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 bg-[#C5A059] hover:bg-[#b08d47] text-white font-sans text-sm tracking-wider uppercase px-6 py-3.5 rounded-full transition-colors shadow-md"><ShoppingBag className="w-4 h-4" /> Inquire Availability (Sold Out)</a>
               ) : (

@@ -67,6 +67,14 @@ export interface Product {
   isSoldOut?: boolean;
   imageAlt?: string;
   
+  // Shop with confidence overrides (optional per-product)
+  confidenceItem1?: string;
+  confidenceItem2?: string;
+  confidenceItem3?: string;
+  confidenceItem4?: string;
+  confidenceItem5?: string;
+  confidenceItem6?: string;
+
   // Atelier Quick Facts (GEO / Search Optimization)
   craftingTime?: string;
   origin?: string;
@@ -204,6 +212,7 @@ export const useStore = create<StoreState>()((set) => ({
               ...(localSeoDesc !== null ? { seoDescription: localSeoDesc } : {}),
               ...(localSeoKw !== null ? { seoKeywords: localSeoKw } : {}),
               ...(localFooterDesc !== null ? { footerDescription: localFooterDesc } : {}),
+              ...(localStorage.getItem('rachit_confidence_fallback') ? JSON.parse(localStorage.getItem('rachit_confidence_fallback') || '{}') : {}),
             },
             isSettingsLoading: false,
           }));
@@ -341,6 +350,30 @@ export const useStore = create<StoreState>()((set) => ({
       }
       if (us.footerDescription !== undefined && typeof window !== 'undefined') {
         localStorage.setItem('rachit_footer_description_fallback', us.footerDescription);
+      }
+      if (typeof window !== 'undefined' && (
+        us.confidenceTitle !== undefined ||
+        us.confidenceItem1 !== undefined ||
+        us.confidenceItem2 !== undefined ||
+        us.confidenceItem3 !== undefined ||
+        us.confidenceItem4 !== undefined ||
+        us.confidenceItem5 !== undefined ||
+        us.confidenceItem6 !== undefined
+      )) {
+        try {
+          const prev = JSON.parse(localStorage.getItem('rachit_confidence_fallback') || '{}');
+          const next = {
+            ...prev,
+            ...(us.confidenceTitle !== undefined ? { confidenceTitle: us.confidenceTitle } : {}),
+            ...(us.confidenceItem1 !== undefined ? { confidenceItem1: us.confidenceItem1 } : {}),
+            ...(us.confidenceItem2 !== undefined ? { confidenceItem2: us.confidenceItem2 } : {}),
+            ...(us.confidenceItem3 !== undefined ? { confidenceItem3: us.confidenceItem3 } : {}),
+            ...(us.confidenceItem4 !== undefined ? { confidenceItem4: us.confidenceItem4 } : {}),
+            ...(us.confidenceItem5 !== undefined ? { confidenceItem5: us.confidenceItem5 } : {}),
+            ...(us.confidenceItem6 !== undefined ? { confidenceItem6: us.confidenceItem6 } : {}),
+          };
+          localStorage.setItem('rachit_confidence_fallback', JSON.stringify(next));
+        } catch {}
       }
       set((s) => ({ siteSettings: { ...s.siteSettings, ...us } }));
       return { success: true };

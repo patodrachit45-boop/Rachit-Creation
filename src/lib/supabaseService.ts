@@ -58,6 +58,12 @@ function dbToProduct(row: any): Product {
     embroidery: extraData.embroidery || 'Zari, Zardozi, Resham & Stones',
     shipping: extraData.shipping || 'Worldwide Express Delivery',
     imageAlt: extraData.imageAlt || '',
+    confidenceItem1: extraData.confidenceItem1 || '',
+    confidenceItem2: extraData.confidenceItem2 || '',
+    confidenceItem3: extraData.confidenceItem3 || '',
+    confidenceItem4: extraData.confidenceItem4 || '',
+    confidenceItem5: extraData.confidenceItem5 || '',
+    confidenceItem6: extraData.confidenceItem6 || '',
   };
 }
 
@@ -74,6 +80,12 @@ function productToDb(p: Partial<Product> & { imageUrl?: string; actualCategory?:
     if (p.shipping !== undefined) extraData.shipping = p.shipping;
     if (p.imageAlt !== undefined) extraData.imageAlt = p.imageAlt;
     if (p.actualCategory !== undefined) extraData.actualCategory = p.actualCategory;
+    if (p.confidenceItem1 !== undefined) extraData.confidenceItem1 = p.confidenceItem1;
+    if (p.confidenceItem2 !== undefined) extraData.confidenceItem2 = p.confidenceItem2;
+    if (p.confidenceItem3 !== undefined) extraData.confidenceItem3 = p.confidenceItem3;
+    if (p.confidenceItem4 !== undefined) extraData.confidenceItem4 = p.confidenceItem4;
+    if (p.confidenceItem5 !== undefined) extraData.confidenceItem5 = p.confidenceItem5;
+    if (p.confidenceItem6 !== undefined) extraData.confidenceItem6 = p.confidenceItem6;
     
     obj.description = buildProductDescription(p.description, extraData);
   }
@@ -101,6 +113,13 @@ export interface ExtraData {
   seoDescription?: string;
   seoKeywords?: string;
   footerDescription?: string;
+  confidenceTitle?: string;
+  confidenceItem1?: string;
+  confidenceItem2?: string;
+  confidenceItem3?: string;
+  confidenceItem4?: string;
+  confidenceItem5?: string;
+  confidenceItem6?: string;
   blogs?: BlogPost[];
   faqs?: FAQ[];
   teamMembers?: TeamMember[];
@@ -193,6 +212,13 @@ function dbToSettings(row: any): SiteSettings {
     seoDescription: extraData.seoDescription || (typeof window !== 'undefined' ? localStorage.getItem('rachit_seo_description_fallback') : '') || 'Rachit Creation — Exquisite handcrafted sarees from Surat, Gujarat. Discover luxury craftsmanship for every celebration.',
     seoKeywords: extraData.seoKeywords || (typeof window !== 'undefined' ? localStorage.getItem('rachit_seo_keywords_fallback') : '') || 'Rachit Creation, luxury sarees, handcrafted sarees Surat, designer sarees, Indian handloom sarees',
     footerDescription: extraData.footerDescription || (typeof window !== 'undefined' ? localStorage.getItem('rachit_footer_description_fallback') : '') || 'Crafting exquisite sarees that blend timeless tradition with modern elegance. Every piece tells a story of artistry and passion.',
+    confidenceTitle: extraData.confidenceTitle || 'Shop with confidence',
+    confidenceItem1: extraData.confidenceItem1 || 'No Exchange, Return or Refund',
+    confidenceItem2: extraData.confidenceItem2 || 'Order Dispatch After Full Payment',
+    confidenceItem3: extraData.confidenceItem3 || 'Top Brand',
+    confidenceItem4: extraData.confidenceItem4 || 'Transportation Charges',
+    confidenceItem5: extraData.confidenceItem5 || 'Secure Transaction',
+    confidenceItem6: extraData.confidenceItem6 || 'Wholesale Price & Wholesale Product (No Retail)',
     isUnderMaintenance: extraData.isUnderMaintenance !== undefined
       ? extraData.isUnderMaintenance
       : (typeof window !== 'undefined' ? localStorage.getItem('rachit_maintenance_fallback') === 'true' : false),
@@ -322,7 +348,13 @@ export async function updateProductInSupabase(
     fields.embroidery !== undefined ||
     fields.shipping !== undefined ||
     fields.imageAlt !== undefined ||
-    fields.category !== undefined;
+    fields.category !== undefined ||
+    fields.confidenceItem1 !== undefined ||
+    fields.confidenceItem2 !== undefined ||
+    fields.confidenceItem3 !== undefined ||
+    fields.confidenceItem4 !== undefined ||
+    fields.confidenceItem5 !== undefined ||
+    fields.confidenceItem6 !== undefined;
 
   if (hasExtraFields) {
     const { data: current, error: fetchErr } = await supabase
@@ -343,6 +375,12 @@ export async function updateProductInSupabase(
       updateFields.shipping = fields.shipping !== undefined ? fields.shipping : (currentExtra.shipping || 'Worldwide Express Delivery');
       updateFields.imageAlt = fields.imageAlt !== undefined ? fields.imageAlt : (currentExtra.imageAlt || '');
       updateFields.actualCategory = actualCat;
+      updateFields.confidenceItem1 = fields.confidenceItem1 !== undefined ? fields.confidenceItem1 : (currentExtra.confidenceItem1 || '');
+      updateFields.confidenceItem2 = fields.confidenceItem2 !== undefined ? fields.confidenceItem2 : (currentExtra.confidenceItem2 || '');
+      updateFields.confidenceItem3 = fields.confidenceItem3 !== undefined ? fields.confidenceItem3 : (currentExtra.confidenceItem3 || '');
+      updateFields.confidenceItem4 = fields.confidenceItem4 !== undefined ? fields.confidenceItem4 : (currentExtra.confidenceItem4 || '');
+      updateFields.confidenceItem5 = fields.confidenceItem5 !== undefined ? fields.confidenceItem5 : (currentExtra.confidenceItem5 || '');
+      updateFields.confidenceItem6 = fields.confidenceItem6 !== undefined ? fields.confidenceItem6 : (currentExtra.confidenceItem6 || '');
     }
   }
 
@@ -581,6 +619,13 @@ export async function updateSiteSettingsInSupabase(
   if (settings.seoDescription !== undefined) existingExtra.seoDescription = settings.seoDescription;
   if (settings.seoKeywords !== undefined) existingExtra.seoKeywords = settings.seoKeywords;
   if (settings.footerDescription !== undefined) existingExtra.footerDescription = settings.footerDescription;
+  if (settings.confidenceTitle !== undefined) existingExtra.confidenceTitle = settings.confidenceTitle;
+  if (settings.confidenceItem1 !== undefined) existingExtra.confidenceItem1 = settings.confidenceItem1;
+  if (settings.confidenceItem2 !== undefined) existingExtra.confidenceItem2 = settings.confidenceItem2;
+  if (settings.confidenceItem3 !== undefined) existingExtra.confidenceItem3 = settings.confidenceItem3;
+  if (settings.confidenceItem4 !== undefined) existingExtra.confidenceItem4 = settings.confidenceItem4;
+  if (settings.confidenceItem5 !== undefined) existingExtra.confidenceItem5 = settings.confidenceItem5;
+  if (settings.confidenceItem6 !== undefined) existingExtra.confidenceItem6 = settings.confidenceItem6;
 
   if (settings.aboutText !== undefined) {
     aboutTextVal = settings.aboutText;

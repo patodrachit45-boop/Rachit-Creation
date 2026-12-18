@@ -272,10 +272,7 @@ export function getProductSchema(product: Product, settings: SiteSettings) {
       'hasMerchantReturnPolicy': {
         '@type': 'MerchantReturnPolicy',
         'applicableCountry': 'IN',
-        'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        'merchantReturnDays': 7,
-        'returnMethod': 'https://schema.org/ReturnByMail',
-        'returnFees': 'https://schema.org/FreeReturn'
+        'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted'
       },
       'shippingDetails': {
         '@type': 'OfferShippingDetails',
